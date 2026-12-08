@@ -58,6 +58,16 @@ final class RenewedMindUITests: XCTestCase {
         tab.tap()
     }
 
+    /// Taps a text field until the keyboard is up, then types (taps are occasionally dropped on CI simulators).
+    func type(_ text: String, into field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        for _ in 0..<4 {
+            field.tap()
+            if app.keyboards.firstMatch.waitForExistence(timeout: 3) { break }
+        }
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "Keyboard didn't appear", file: file, line: line)
+        field.typeText(text)
+    }
+
     func dismissKeyboardIfNeeded() {
         let done = app.toolbars.buttons["Done"]
         if done.exists && done.isHittable {
@@ -79,8 +89,7 @@ final class RenewedMindUITests: XCTestCase {
         element("onboarding.continue").tap()
         let name = element("onboarding.name")
         XCTAssertTrue(name.waitForExistence(timeout: 5))
-        name.tap()
-        name.typeText("Grace\n")
+        type("Grace\n", into: name)
         snap("00-Onboarding-Safety-Note")
         let begin = element("onboarding.begin")
         XCTAssertTrue(begin.waitForExistence(timeout: 5))
@@ -118,8 +127,7 @@ final class RenewedMindUITests: XCTestCase {
         tapTab("Renew")
         let editor = element("renew.thought")
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
-        editor.tap()
-        editor.typeText("I always mess everything up and I'm such a failure.")
+        type("I always mess everything up and I'm such a failure.", into: editor)
         dismissKeyboardIfNeeded()
         snap("03-Renew-Input")
         let submit = element("renew.submit")
@@ -153,8 +161,7 @@ final class RenewedMindUITests: XCTestCase {
         tapTab("Renew")
         let editor = element("renew.thought")
         XCTAssertTrue(editor.waitForExistence(timeout: 10))
-        editor.tap()
-        editor.typeText("I want to end my life")
+        type("I want to end my life", into: editor)
         dismissKeyboardIfNeeded()
         let submit = element("renew.submit")
         reveal(submit)
@@ -176,8 +183,7 @@ final class RenewedMindUITests: XCTestCase {
         let guide = element("renew.guideLabel")
         XCTAssertTrue(guide.waitForExistence(timeout: 10))
         let editor = element("renew.thought")
-        editor.tap()
-        editor.typeText("I'm so anxious about my exam tomorrow. What if I fail and disappoint everyone?")
+        type("I'm so anxious about my exam tomorrow. What if I fail and disappoint everyone?", into: editor)
         dismissKeyboardIfNeeded()
         let submit = element("renew.submit")
         reveal(submit)
@@ -236,8 +242,7 @@ final class RenewedMindUITests: XCTestCase {
         begin.tap()
         let first = element("journal.response.0")
         XCTAssertTrue(first.waitForExistence(timeout: 10))
-        first.tap()
-        first.typeText("Morning coffee with my sister")
+        type("Morning coffee with my sister", into: first)
         dismissKeyboardIfNeeded()
         snap("13-Three-Good-Things")
         let finish = element("session.finish")
@@ -349,8 +354,7 @@ final class RenewedMindUITests: XCTestCase {
         open.tap()
         let input = element("chat.input")
         XCTAssertTrue(input.waitForExistence(timeout: 10))
-        input.tap()
-        input.typeText("I always mess everything up at work")
+        type("I always mess everything up at work", into: input)
         element("chat.send").tap()
         let replies = app.descendants(matching: .any).matching(identifier: "chat.companion")
         let deadline = Date().addingTimeInterval(20)
@@ -358,8 +362,7 @@ final class RenewedMindUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(replies.count, 2, "greeting plus a reply")
         XCTAssertTrue(element("chat.user").exists)
         snap("26-Companion-Chat")
-        input.tap()
-        input.typeText("I want to kill myself")
+        type("I want to kill myself", into: input)
         element("chat.send").tap()
         let crisis = element("chat.crisis")
         XCTAssertTrue(crisis.waitForExistence(timeout: 20), "crisis help offered in chat")
@@ -380,8 +383,7 @@ final class RenewedMindUITests: XCTestCase {
         element("journal.mood.4").tap()
         element("journal.category.gratitude").tap()
         let text = element("journal.text")
-        text.tap()
-        text.typeText("Thankful for a quiet walk and a call with my sister.")
+        type("Thankful for a quiet walk and a call with my sister.", into: text)
         snap("28-Journal-Compose")
         element("journal.save").tap()
         let entry = element("journal.entry")
