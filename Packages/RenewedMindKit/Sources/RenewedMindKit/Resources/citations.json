@@ -520,5 +520,50 @@
     "source": "International Journal of Psychophysiology, 98(2), 338–350",
     "doi": "10.1016/j.ijpsycho.2015.08.004",
     "short": "Beauchaine & Thayer, 2015"
+  },
+  {
+    "id": "lally2010",
+    "authors": "Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J.",
+    "year": 2010,
+    "title": "How are habits formed: Modelling habit formation in the real world",
+    "source": "European Journal of Social Psychology, 40(6), 998–1009",
+    "doi": "10.1002/ejsp.674",
+    "short": "Lally et al., 2010"
+  },
+  {
+    "id": "gollwitzer2006",
+    "authors": "Gollwitzer, P. M., & Sheeran, P.",
+    "year": 2006,
+    "title": "Implementation intentions and goal achievement: A meta-analysis of effects and processes",
+    "source": "Advances in Experimental Social Psychology, 38, 69–119",
+    "doi": "10.1016/S0065-2601(06)38002-1",
+    "short": "Gollwitzer & Sheeran, 2006"
+  },
+  {
+    "id": "wood2007",
+    "authors": "Wood, W., & Neal, D. T.",
+    "year": 2007,
+    "title": "A new look at habits and the habit-goal interface",
+    "source": "Psychological Review, 114(4), 843–863",
+    "doi": "10.1037/0033-295X.114.4.843",
+    "short": "Wood & Neal, 2007"
+  },
+  {
+    "id": "wood2002",
+    "authors": "Wood, W., Quinn, J. M., & Kashy, D. A.",
+    "year": 2002,
+    "title": "Habits in everyday life: Thought, emotion, and action",
+    "source": "Journal of Personality and Social Psychology, 83(6), 1281–1297",
+    "doi": "10.1037/0022-3514.83.6.1281",
+    "short": "Wood et al., 2002"
+  },
+  {
+    "id": "wood2016",
+    "authors": "Wood, W., & Rünger, D.",
+    "year": 2016,
+    "title": "Psychology of habit",
+    "source": "Annual Review of Psychology, 67, 289–314",
+    "doi": "10.1146/annurev-psych-122414-033417",
+    "short": "Wood & Rünger, 2016"
   }
 ]

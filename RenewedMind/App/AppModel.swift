@@ -165,6 +165,18 @@ final class AppModel: ObservableObject {
         update { $0.journal.removeAll { ids.contains($0.id) } }
     }
 
+    // MARK: Readings
+
+    var completedReadings: Set<String> { Set(data.completedReadings) }
+
+    func setReading(_ id: String, completed: Bool) {
+        update { data in
+            data.completedReadings.removeAll { $0 == id }
+            if completed { data.completedReadings.append(id) }
+        }
+        if completed { Haptics.success() }
+    }
+
     // MARK: Milestones
 
     var badgeProgress: [BadgeProgress] { Achievements.progress(data: data) }

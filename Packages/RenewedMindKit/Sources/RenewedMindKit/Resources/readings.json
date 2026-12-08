@@ -1,0 +1,469 @@
+[
+  {
+    "id": "habits-of-grace",
+    "guideSectionID": null,
+    "title": "Habits of grace",
+    "subtitle": "How lasting change works, for everyone",
+    "symbol": "leaf.arrow.circlepath",
+    "readings": [
+      {
+        "id": "identity-first",
+        "title": "Start with who you are",
+        "bigIdea": "Lasting change flows from identity. In Christ, your identity is given before you earn anything.",
+        "body": [
+          "Most of us try to change by setting goals: read more, worry less, exercise. Goals matter, but they rarely last on their own. What lasts is a change in how you see yourself.",
+          "Here is the good news: you don't have to build that identity from scratch. If you are in Christ, you are already a new creation. Your habits aren't how you become loved; they are how you live out the love you already have.",
+          "So instead of \"I'm trying to pray more,\" try \"I'm a child of Almighty God, and His children talk with their Father.\" Each small action becomes evidence of who you already are."
+        ],
+        "reference": "2 Corinthians 5:17",
+        "verse": "Therefore if anyone is in Christ, he is a new creation. The old has passed away. Behold, the new has come!",
+        "science": "Research on habits finds that most daily behavior runs on automatic cues rather than moment-by-moment willpower, so building routines that match your values matters more than bursts of motivation.",
+        "citations": [
+          "wood2002",
+          "wood2016"
+        ],
+        "tinyHabit": "Write one sentence that starts with \"In Christ, I am…\" and read it each morning.",
+        "habitStack": "After I pour my morning coffee or water, I will read my \"In Christ, I am\" sentence.",
+        "makeItEasy": "Put the sentence on a card next to where you make your first drink.",
+        "reflection": "Which habit would the person Christ says you are naturally do?"
+      },
+      {
+        "id": "small-things",
+        "title": "Don't despise small beginnings",
+        "bigIdea": "Tiny, repeated actions shape a life more than rare, heroic efforts.",
+        "body": [
+          "We tend to overestimate what one big effort can do and underestimate what small, faithful steps do over months.",
+          "When the returning exiles rebuilt the temple, the foundation looked small and disappointing. Almighty God's word to them was: don't despise the day of small things. He delights in faithful beginnings.",
+          "Make your new habit so small it feels almost too easy: one verse, one push-up, one line of gratitude. You can always do more, but the point is to show up. Consistency first, then growth."
+        ],
+        "reference": "Zechariah 4:10",
+        "verse": "For who has despised the day of small things?",
+        "science": "In a real-world study, new daily habits took a median of about 66 days to become automatic, with a wide range from 18 to 254 days. Missing a single day did not meaningfully set people back.",
+        "citations": [
+          "lally2010"
+        ],
+        "tinyHabit": "Shrink your habit until it takes under two minutes.",
+        "habitStack": "After I brush my teeth at night, I will read one verse.",
+        "makeItEasy": "Leave your Bible or app open where you'll see it at that moment.",
+        "reflection": "What is the smallest version of a habit you've been putting off?"
+      },
+      {
+        "id": "when-then",
+        "title": "Plan the when and where",
+        "bigIdea": "A specific plan — when, where, and what — makes good intentions far more likely to happen.",
+        "body": [
+          "\"I'll pray more\" is a wish. \"After I park the car, I'll pray for one minute before I go inside\" is a plan.",
+          "Linking a new habit to something you already do creates a natural reminder. Your existing routine becomes the cue.",
+          "We make our plans with humility. Proverbs reminds us that we plan our course, but Almighty God directs our steps. So plan carefully, then hold the plan with open hands."
+        ],
+        "reference": "Proverbs 16:9",
+        "verse": "A man’s heart plans his course, but the LORD determines his steps.",
+        "science": "A meta-analysis of 94 studies found that \"if-then\" plans (implementation intentions) had a medium-to-large effect on reaching goals compared with good intentions alone.",
+        "citations": [
+          "gollwitzer2006"
+        ],
+        "tinyHabit": "Write one plan: \"After I ___, I will ___.\"",
+        "habitStack": "After I sit down at my desk, I will write my top one priority for the day.",
+        "makeItEasy": "Choose an anchor you never skip, like making coffee, starting the car, or brushing your teeth.",
+        "reflection": "Which daily moment could anchor a new habit for you?"
+      },
+      {
+        "id": "surroundings",
+        "title": "Shape your surroundings",
+        "bigIdea": "Your environment quietly votes for your habits. Make good choices visible and easy, and unhelpful ones harder.",
+        "body": [
+          "Habits are cued by context: places, times, objects, and people. That's why it's easier to snack when the snacks are on the counter, and easier to scroll when the phone is in your hand.",
+          "The psalmist made a decision about his surroundings: \"I will set no worthless thing before my eyes.\" That is environment design.",
+          "Put what's good in plain sight: a Bible on the pillow, walking shoes by the door, a water bottle on the desk. Put friction between you and what drains you: log out of apps, charge the phone in another room."
+        ],
+        "reference": "Psalm 101:3",
+        "verse": "I will set no worthless thing before my eyes.",
+        "science": "Habit research shows that stable contexts trigger habitual behavior automatically, and that changing the context is one of the most effective ways to change a habit.",
+        "citations": [
+          "wood2007",
+          "wood2016"
+        ],
+        "tinyHabit": "Move one helpful object into view and one unhelpful one out of reach.",
+        "habitStack": "When I walk into my bedroom at night, I will put my phone on the charger outside the door.",
+        "makeItEasy": "Make the next good action take one step, and the unhelpful one take several.",
+        "reflection": "What in your surroundings makes your best habits harder than they need to be?"
+      },
+      {
+        "id": "grace-to-restart",
+        "title": "Grace to begin again",
+        "bigIdea": "Missing a day is normal. What matters is getting back up, quickly and without shame.",
+        "body": [
+          "Every habit-builder slips. Sickness, travel, and hard seasons interrupt routines. The danger isn't the slip; it's the story we tell about it: \"I've failed, so why bother?\"",
+          "Scripture tells a better story. A righteous person may fall seven times and still gets up. Almighty God's mercies are new every morning. You never have to earn your way back to the start line.",
+          "Make a simple rule: if I miss a day, I'll do the smallest version of the habit the next day. No catching up, no punishment. Just return."
+        ],
+        "reference": "Proverbs 24:16",
+        "verse": "For though a righteous man may fall seven times, he still gets up;",
+        "science": "In the habit-formation study, missing one opportunity did not materially affect long-term automaticity, which supports returning quickly rather than giving up.",
+        "citations": [
+          "lally2010"
+        ],
+        "tinyHabit": "If you missed yesterday, do the two-minute version today.",
+        "habitStack": "After I notice I've slipped, I will say, \"His mercies are new this morning,\" and do the smallest step.",
+        "makeItEasy": "Keep a simple tracker where a missed day is just a blank, not a red mark.",
+        "reflection": "How do you usually talk to yourself after a slip? How would Christ talk to you?"
+      },
+      {
+        "id": "rhythm-of-rest",
+        "title": "Build rest into the rhythm",
+        "bigIdea": "Rest isn't the reward for finishing; it's part of the rhythm that keeps you going.",
+        "body": [
+          "Jesus noticed when His disciples were too busy to eat and invited them to come away and rest. Rest was part of the work, not a break from faithfulness.",
+          "Habits that last include recovery: sleep, a weekly Sabbath, and short pauses in the day. Without them, even good habits turn into burnout.",
+          "Plan your rest the way you plan your work: put it on the calendar, protect it, and enjoy it without guilt."
+        ],
+        "reference": "Mark 6:31",
+        "verse": "“Come with Me privately to a solitary place, and let us rest for a while.”",
+        "science": "Recovery from work, especially psychological detachment, relaxation, and mastery experiences, predicts better well-being and energy the next day.",
+        "citations": [
+          "sonnentag2007"
+        ],
+        "tinyHabit": "Take a five-minute pause with no screen in the middle of your day.",
+        "habitStack": "After I finish lunch, I will step outside for five quiet minutes.",
+        "makeItEasy": "Set a daily alarm labeled \"Come away and rest.\"",
+        "reflection": "Where in your week does rest need a protected place?"
+      }
+    ]
+  },
+  {
+    "id": "strong-and-sensitive",
+    "guideSectionID": "highly-sensitive",
+    "title": "Strong and sensitive",
+    "subtitle": "For highly sensitive people",
+    "symbol": "waveform.path",
+    "readings": [
+      {
+        "id": "hsp-gift",
+        "title": "Your sensitivity is a gift to steward",
+        "bigIdea": "Noticing deeply is part of how Almighty God made you. The goal isn't to become less sensitive, but to steward it well.",
+        "body": [
+          "Highly sensitive people process experiences deeply. You notice subtle details, feel others' moods, and are moved by beauty. You may also tire sooner in noisy, busy places.",
+          "Your design isn't a mistake. You are fearfully and wonderfully made. Sensitivity becomes a strength when it's paired with good rhythms of rest and boundaries.",
+          "Start by noticing your sensitivity as a gift: what did you perceive today that others missed?"
+        ],
+        "reference": "Psalm 139:14",
+        "verse": "I praise You, for I am fearfully and wonderfully made.",
+        "science": "Sensory processing sensitivity is a measurable trait in roughly a fifth to a third of people. Sensitive people are more affected by negative environments, and they also benefit more from positive ones.",
+        "citations": [
+          "aron1997",
+          "pluess2015",
+          "greven2019"
+        ],
+        "tinyHabit": "Each evening, write down one subtle, good thing you noticed.",
+        "habitStack": "After I turn off the light at night, I will thank Almighty God for one thing I noticed today.",
+        "makeItEasy": "Keep a small notebook by your bed just for these notes.",
+        "reflection": "What do you notice that others often miss, and how could it serve someone?"
+      },
+      {
+        "id": "hsp-calm",
+        "title": "Design your day for calm",
+        "bigIdea": "Plan quiet margins before you need them, so you aren't always recovering from overload.",
+        "body": [
+          "Overstimulation builds quietly: noise, notifications, crowded schedules. By evening, a sensitive person can feel frayed without knowing why.",
+          "Isaiah says strength lies in \"quiet confidence.\" Quiet is not laziness; for you it's fuel.",
+          "Design your environment: noise-canceling headphones for loud places, softer lighting at home, a buffer of ten minutes between meetings, and notifications batched instead of constant."
+        ],
+        "reference": "Isaiah 30:15",
+        "verse": "your strength would lie in quiet confidence",
+        "science": "Because sensitive people respond more strongly to their environments, small changes to surroundings can have outsized effects on their well-being.",
+        "citations": [
+          "pluess2015",
+          "greven2019"
+        ],
+        "tinyHabit": "Add one ten-minute buffer to your calendar tomorrow.",
+        "habitStack": "After I get home, I will spend ten quiet minutes before screens or conversation.",
+        "makeItEasy": "Turn off non-essential notifications today.",
+        "reflection": "Which part of your day most often overwhelms you, and what buffer could protect it?"
+      },
+      {
+        "id": "hsp-downshift",
+        "title": "Downshift your nervous system",
+        "bigIdea": "Simple breathing and prayer can calm the body when feelings run high.",
+        "body": [
+          "When you feel overwhelmed, your body is in alarm mode. You can't think your way out of it as easily as you can breathe your way out.",
+          "Slow breathing with long exhales signals safety. Pair it with a breath prayer: breathe in, \"Christ, You are with me\"; breathe out, \"I am safe in You.\"",
+          "Like a weaned child resting with its mother, the psalmist stilled and quieted his soul. That's a practice, not just a feeling."
+        ],
+        "reference": "Psalm 131:2",
+        "verse": "Surely I have stilled and quieted my soul;",
+        "science": "Five minutes a day of cyclic sighing (a long exhale after a double inhale) improved mood and reduced breathing rate more than mindfulness meditation in a randomized trial.",
+        "citations": [
+          "balban2023",
+          "zaccaro2018"
+        ],
+        "tinyHabit": "Take three slow breaths with a long exhale when you notice tension.",
+        "habitStack": "After I close a difficult email or call, I will take three slow breaths.",
+        "makeItEasy": "Set a reminder on your watch or phone for a midday breath prayer.",
+        "reflection": "What early signs tell you that you're getting overwhelmed?"
+      },
+      {
+        "id": "hsp-carry-lightly",
+        "title": "Feel deeply, carry lightly",
+        "bigIdea": "You can care about others' pain without carrying it as your own.",
+        "body": [
+          "Sensitive people often absorb others' emotions. After a heavy conversation, you may carry someone's sadness for hours.",
+          "Empathy is a gift, but you aren't meant to be anyone's savior. Peter tells us to cast all our anxiety on Christ, because He cares for us, and for them.",
+          "After you listen to someone's pain, hand it over in a short prayer: \"Christ, I give You what I can't carry for them.\""
+        ],
+        "reference": "1 Peter 5:7",
+        "verse": "Cast all your anxiety on Him, because He cares for you.",
+        "science": "Emotions spread between people through mimicry and feedback. Noticing this lets you care with compassion without being overwhelmed by what you absorb.",
+        "citations": [
+          "hatfield1993"
+        ],
+        "tinyHabit": "After a heavy conversation, pray one sentence handing it to Christ.",
+        "habitStack": "After I hang up or say goodbye, I will name the burden and give it to Christ.",
+        "makeItEasy": "Plan a short walk or quiet moment after emotionally heavy meetings.",
+        "reflection": "Whose emotions do you tend to carry, and what would it look like to entrust them to Christ?"
+      },
+      {
+        "id": "hsp-boundaries",
+        "title": "Boundaries with love",
+        "bigIdea": "A clear, kind \"no\" protects your capacity to give a wholehearted \"yes.\"",
+        "body": [
+          "Sensitive people often say yes to avoid disappointing others, then feel drained and resentful.",
+          "Jesus said to let your \"yes\" be yes and your \"no\" be no. Clear words are an act of honesty and love.",
+          "Build a pause into your answers: \"Let me check and get back to you.\" It gives you time to ask whether this is yours to carry."
+        ],
+        "reference": "Matthew 5:37",
+        "verse": "Simply let your ‘Yes’ be ‘Yes,’ and your ‘No,’ ‘No.’",
+        "science": "Self-compassion, treating yourself with the kindness you'd show a friend, is linked with lower anxiety and greater resilience, and makes it easier to set healthy limits.",
+        "citations": [
+          "neff2013"
+        ],
+        "tinyHabit": "Practice one sentence: \"Let me check and get back to you.\"",
+        "habitStack": "After someone asks me for something, I will pause and say I'll get back to them.",
+        "makeItEasy": "Keep a short list of your current commitments where you can see it before saying yes.",
+        "reflection": "What is one commitment you need to say a kind \"no\" to?"
+      }
+    ]
+  },
+  {
+    "id": "character-daily",
+    "guideSectionID": "high-character",
+    "title": "Character, one day at a time",
+    "subtitle": "For people building strong character",
+    "symbol": "checkmark.shield",
+    "readings": [
+      {
+        "id": "char-small-faithfulness",
+        "title": "Integrity in small moments",
+        "bigIdea": "Character isn't built in big tests; it's built in small, unseen choices.",
+        "body": [
+          "We imagine character is proven in dramatic moments. But Jesus said faithfulness in little things leads to faithfulness in much.",
+          "Returning the extra change, keeping a small promise, telling the truth when no one would know: these are the reps that build integrity.",
+          "Choose one small promise today and keep it completely."
+        ],
+        "reference": "Luke 16:10",
+        "verse": "Whoever is faithful with very little will also be faithful with much,",
+        "science": "Character strengths such as honesty, kindness, and gratitude are linked with greater life satisfaction across many studies.",
+        "citations": [
+          "park2004",
+          "peterson2004"
+        ],
+        "tinyHabit": "Keep one small promise today, exactly as you said it.",
+        "habitStack": "After I make a promise, I will write it down so I don't forget it.",
+        "makeItEasy": "Use a simple note or reminder for every commitment you make.",
+        "reflection": "Where is a small place you could practice faithfulness this week?"
+      },
+      {
+        "id": "char-strengths",
+        "title": "Use your gifts every day",
+        "bigIdea": "Your strengths are gifts of grace meant to serve others.",
+        "body": [
+          "Each of us has received gifts: kindness, curiosity, courage, humor, leadership. Peter calls us stewards of Almighty God's grace.",
+          "Research suggests that using a top strength in a new way each day for a week raises happiness for months.",
+          "Name your top two strengths and use one of them for someone else today."
+        ],
+        "reference": "1 Peter 4:10",
+        "verse": "As good stewards of the manifold grace of God, each of you should use whatever gift he has received to serve one another.",
+        "science": "Using signature strengths in new ways for one week increased happiness and reduced depressive symptoms for up to six months in a randomized trial.",
+        "citations": [
+          "seligman2005"
+        ],
+        "tinyHabit": "Name one strength and use it once today for someone else.",
+        "habitStack": "After I read my morning verse, I will choose how to use one strength today.",
+        "makeItEasy": "Write your top strengths on a sticky note at your workspace.",
+        "reflection": "Which of your gifts has someone thanked you for recently?"
+      },
+      {
+        "id": "char-gratitude",
+        "title": "Gratitude as a daily practice",
+        "bigIdea": "Thankfulness trains your attention to see Almighty God's goodness.",
+        "body": [
+          "Gratitude isn't pretending everything is fine. It's noticing what is good even in a hard season.",
+          "Paul says to give thanks in every circumstance, not for every circumstance. Thankfulness and honesty can live together.",
+          "Attach gratitude to something you do daily, like a meal, and name one specific gift."
+        ],
+        "reference": "1 Thessalonians 5:18",
+        "verse": "Give thanks in every circumstance, for this is God’s will for you in Christ Jesus.",
+        "science": "Counting blessings weekly improved well-being and optimism compared with listing hassles in controlled studies.",
+        "citations": [
+          "emmons2003",
+          "seligman2005"
+        ],
+        "tinyHabit": "Name one specific thing you're thankful for.",
+        "habitStack": "After I sit down to dinner, I will name one gift from today.",
+        "makeItEasy": "Keep a gratitude list in your phone's notes or this app's journal.",
+        "reflection": "What good gift have you been overlooking lately?"
+      },
+      {
+        "id": "char-kindness",
+        "title": "Kindness on purpose",
+        "bigIdea": "Planned acts of kindness bless others and lift your own spirit.",
+        "body": [
+          "Kindness can be spontaneous, but it grows when it's intentional. Paul urges us to do good \"as we have opportunity.\"",
+          "Try a kindness day: plan several small acts of kindness on one day of the week.",
+          "Kindness doesn't need to be big: a note, a meal, a call, a word of encouragement."
+        ],
+        "reference": "Galatians 6:10",
+        "verse": "Therefore, as we have opportunity, let us do good to everyone,",
+        "science": "Performing acts of kindness reliably increases the giver's well-being; doing several on one day showed a stronger effect in one study.",
+        "citations": [
+          "curry2018",
+          "lyubomirsky2005"
+        ],
+        "tinyHabit": "Send one encouraging message today.",
+        "habitStack": "After I check my calendar each Monday, I will plan one act of kindness for the week.",
+        "makeItEasy": "Keep a short list of people who could use encouragement.",
+        "reflection": "Who comes to mind who could use some kindness this week?"
+      },
+      {
+        "id": "char-correction",
+        "title": "Welcome correction",
+        "bigIdea": "Growth needs feedback. Humble people learn faster.",
+        "body": [
+          "Proverbs says that whoever loves discipline loves knowledge. People of strong character don't avoid correction; they invite it.",
+          "A weekly review helps: what went well, what didn't, what will I try next week? The Examen is a centuries-old prayer version of this.",
+          "Ask one trusted person: \"What's one thing I could do better?\" Then thank them."
+        ],
+        "reference": "Proverbs 12:1",
+        "verse": "Whoever loves discipline loves knowledge,",
+        "science": "This one is practical wisdom more than a tested intervention. The Examen has been prayed for centuries, but there are few controlled studies of weekly reviews.",
+        "citations": [],
+        "tinyHabit": "End the week by writing one thing that went well and one to improve.",
+        "habitStack": "After I finish work on Friday, I will spend five minutes on a weekly review.",
+        "makeItEasy": "Put a recurring \"weekly review\" event on your calendar.",
+        "reflection": "Who could give you honest, loving feedback?"
+      }
+    ]
+  },
+  {
+    "id": "reflecting-light",
+    "guideSectionID": "radiant-presence",
+    "title": "Reflecting light",
+    "subtitle": "For a radiant, Christ-centered presence",
+    "symbol": "sun.max",
+    "readings": [
+      {
+        "id": "rad-reflect",
+        "title": "Reflect, don't generate",
+        "bigIdea": "A radiant presence is light reflected from Christ, not energy you produce.",
+        "body": [
+          "People sometimes describe certain people as having \"high vibration\" or a warm aura. Science doesn't support auras, but it's true that some people bring peace and joy into a room.",
+          "Scripture explains where that light comes from: as we look to Christ, we are transformed into His image. Those who look to Him are radiant.",
+          "So the habit isn't to project energy. It's to keep looking to Christ."
+        ],
+        "reference": "2 Corinthians 3:18",
+        "verse": "And we, who with unveiled faces all reflect the glory of the Lord, are being transformed into His image with intensifying glory,",
+        "science": "Emotions and moods spread between people, so the peace and joy you receive can genuinely affect those around you.",
+        "citations": [
+          "hatfield1993",
+          "fowler2008"
+        ],
+        "tinyHabit": "Look to Christ for one quiet minute before you enter a room or start a meeting.",
+        "habitStack": "Before I walk into work, I will pray, \"Christ, let me reflect You here.\"",
+        "makeItEasy": "Set a reminder before your first meeting each day.",
+        "reflection": "Whose presence makes you feel calmer, and what do they look to?"
+      },
+      {
+        "id": "rad-morning",
+        "title": "Start with Christ, not your phone",
+        "bigIdea": "How you begin the day shapes how you carry it.",
+        "body": [
+          "Jesus rose early and went to a solitary place to pray. Before the crowds, He was with the Father.",
+          "If the first thing you see is news, messages, or social feeds, your attention starts the day pulled in many directions.",
+          "Make the first input of your day Scripture and prayer, even for two minutes."
+        ],
+        "reference": "Mark 1:35",
+        "verse": "Early in the morning, while it was still dark, Jesus got up and went out to a solitary place to pray.",
+        "science": "Context cues drive habits, so changing what's within reach in the morning is one of the most reliable ways to change a routine.",
+        "citations": [
+          "wood2016"
+        ],
+        "tinyHabit": "Read one verse before opening any app.",
+        "habitStack": "After I turn off my alarm, I will read the daily affirmation before checking messages.",
+        "makeItEasy": "Charge your phone outside the bedroom and use a regular alarm clock.",
+        "reflection": "What would change if your first ten minutes belonged to Christ?"
+      },
+      {
+        "id": "rad-joy",
+        "title": "Joy is contagious",
+        "bigIdea": "Your joy and kindness ripple out further than you think.",
+        "body": [
+          "A joyful heart makes a cheerful countenance. People notice.",
+          "Research on social networks found that happiness spreads through connections, up to three degrees of separation.",
+          "Practice warm presence: greet people by name, smile, look up from your phone."
+        ],
+        "reference": "Proverbs 15:13",
+        "verse": "A joyful heart makes a cheerful countenance,",
+        "science": "Happiness clustered in social networks, and people connected to happy people were more likely to become happy in the future.",
+        "citations": [
+          "fowler2008"
+        ],
+        "tinyHabit": "Greet one person by name with eye contact today.",
+        "habitStack": "After I arrive anywhere, I will greet the first person I see by name.",
+        "makeItEasy": "Put your phone in your pocket when you walk into a room.",
+        "reflection": "Who lit up your day recently, and how did they do it?"
+      },
+      {
+        "id": "rad-body",
+        "title": "Care for the body you live in",
+        "bigIdea": "Energy for others starts with stewarding your body: movement, sleep, and food.",
+        "body": [
+          "Radiant people aren't always energetic, but they tend to look after the basics: sleep, movement, and nourishing food.",
+          "Paul says physical exercise has some value, though godliness has more. Body and soul aren't rivals; both are gifts to steward.",
+          "Choose one physical habit to build gently, like a short walk after lunch."
+        ],
+        "reference": "1 Timothy 4:8",
+        "verse": "For physical exercise is of limited value, but godliness is valuable in every way,",
+        "science": "Regular physical activity reduces depressive symptoms, and diet quality and sleep are linked with mental health.",
+        "citations": [
+          "firth2019",
+          "jacka2017",
+          "noetel2024"
+        ],
+        "tinyHabit": "Take a ten-minute walk after one meal today.",
+        "habitStack": "After I finish lunch, I will walk for ten minutes.",
+        "makeItEasy": "Keep walking shoes by the door.",
+        "reflection": "Which of sleep, movement, or food needs the most care right now?"
+      },
+      {
+        "id": "rad-presence",
+        "title": "Presence over performance",
+        "bigIdea": "The most radiant gift you can give is your full attention.",
+        "body": [
+          "Martha was busy serving; Mary sat at Jesus' feet. Jesus said Mary had chosen the good portion.",
+          "Radiance isn't about being impressive. It's about being present: listening, unhurried, attentive.",
+          "In conversations, put the phone away and listen to understand rather than to reply."
+        ],
+        "reference": "Luke 10:42",
+        "verse": "But only one thing is necessary. Mary has chosen the good portion,",
+        "science": "Close relationships are among the strongest predictors of long-term health and happiness, and they grow through attention and time.",
+        "citations": [
+          "waldinger2023",
+          "holtlunstad2010"
+        ],
+        "tinyHabit": "In one conversation today, keep your phone out of sight.",
+        "habitStack": "When I sit down with someone, I will put my phone face down and away.",
+        "makeItEasy": "Create a phone basket at home for meals and family time.",
+        "reflection": "Who needs your full attention this week?"
+      }
+    ]
+  }
+]

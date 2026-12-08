@@ -426,6 +426,35 @@ final class RenewedMindUITests: XCTestCase {
         snap("33-Field-Physics")
     }
 
+    func testReadingPlanFromGuide() {
+        launch()
+        tapTab("Library")
+        let link = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Who Almighty God made you to be")).firstMatch
+        reveal(link)
+        link.tap()
+        let hsp = element("guide.highly-sensitive")
+        XCTAssertTrue(hsp.waitForExistence(timeout: 10))
+        hsp.tap()
+        let plan = element("guide.plan.strong-and-sensitive")
+        reveal(plan)
+        plan.tap()
+        let first = element("reading.hsp-gift")
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+        snap("34-Reading-Plan")
+        first.tap()
+        XCTAssertTrue(element("reading.bigIdea").waitForExistence(timeout: 10))
+        let tryThis = element("reading.tryThis")
+        reveal(tryThis)
+        snap("35-Reading")
+        let complete = element("reading.complete")
+        reveal(complete)
+        complete.tap()
+        XCTAssertTrue(complete.label.contains("Completed"), complete.label)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(element("readings.continue").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("readings.continue").label.contains("Design your day for calm"), element("readings.continue").label)
+    }
+
     func testWHO5ScoresAndSaves() {
         launch()
         tapTab("Insights")

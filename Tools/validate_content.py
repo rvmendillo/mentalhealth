@@ -139,6 +139,18 @@ def main():
         for ref in m["related"]:
             if not expand(ref) or any(r not in verses for r in expand(ref)):
                 errors.append(f"meditation {m['id']}: unknown related verse {ref}")
+    plans = json.load(open(os.path.join(RES, "readings.json"), encoding="utf-8"))
+    reading_ids = set()
+    for plan in plans:
+        for r in plan["readings"]:
+            if r["id"] in reading_ids:
+                errors.append(f"duplicate reading id {r['id']}")
+            reading_ids.add(r["id"])
+            check_verse("reading", r["id"], r["reference"], r["verse"])
+            for c in r["citations"]:
+                if c not in citation_ids:
+                    errors.append(f"reading {r['id']}: unknown citation {c}")
+    print(f"checked {len(reading_ids)} readings in {len(plans)} plans")
     print(f"checked {len(fields['fields'])} fields and {len(fields['meditations'])} meditations")
     print(f"checked {len(affirmations)} affirmations, {len(practices)} practices, "
           f"{len(etymologies)} etymologies, {len(citations)} citations")

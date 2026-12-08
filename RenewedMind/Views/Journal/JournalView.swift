@@ -114,7 +114,13 @@ struct JournalComposer: View {
     @State private var mood: Int?
     @State private var prompt: JournalPrompt?
     @State private var category: JournalPrompt.Category?
+    @State private var customPrompt: String?
     @State private var shuffle = 0
+    private let initialPrompt: String?
+
+    init(prompt: String? = nil) {
+        initialPrompt = prompt
+    }
 
     var body: some View {
         NavigationStack {
@@ -150,6 +156,7 @@ struct JournalComposer: View {
                                         let options = JournalPrompts.prompts(in: item)
                                         shuffle += 1
                                         prompt = options[shuffle % options.count]
+                                        customPrompt = nil
                                     } label: {
                                         Chip(title: item.title, isSelected: category == item, color: Palette.teal)
                                     }
@@ -158,9 +165,9 @@ struct JournalComposer: View {
                                 }
                             }
                         }
-                        if let prompt {
+                        if let text = prompt?.text ?? customPrompt {
                             HStack(alignment: .top) {
-                                Text(prompt.text)
+                                Text(text)
                                     .font(.system(.body, design: .serif))
                                     .fixedSize(horizontal: false, vertical: true)
                                     .accessibilityIdentifier("journal.prompt")
@@ -168,6 +175,7 @@ struct JournalComposer: View {
                                 Button {
                                     self.prompt = nil
                                     category = nil
+                                    customPrompt = nil
                                 } label: {
                                     Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
                                 }
@@ -192,7 +200,11 @@ struct JournalComposer: View {
             .navigationTitle("New entry")
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
-                if prompt == nil { prompt = JournalPrompts.suggested(forMood: model.todaysCheckIn?.mood) }
+                if let initialPrompt, customPrompt == nil, prompt == nil {
+                    customPrompt = initialPrompt
+                } else if prompt == nil && customPrompt == nil {
+                    prompt = JournalPrompts.suggested(forMood: model.todaysCheckIn?.mood)
+                }
                 if mood == nil { mood = model.todaysCheckIn?.mood }
             }
             .toolbar {
@@ -201,7 +213,7 @@ struct JournalComposer: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        model.saveFreeJournal(text: text, mood: mood, prompt: prompt?.text)
+                        model.saveFreeJournal(text: text, mood: mood, prompt: prompt?.text ?? customPrompt)
                         dismiss()
                     }
                     .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)

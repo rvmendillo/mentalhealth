@@ -27,6 +27,14 @@ struct GuideListView: View {
                     .accessibilityIdentifier("guide.\(section.id)")
                 }
             }
+            Section("Growth readings") {
+                NavigationLink {
+                    ReadingPlansView()
+                } label: {
+                    Label("Habits of grace and plans for each portrait", systemImage: "book")
+                }
+                .accessibilityIdentifier("guide.readings")
+            }
             Section("What they share") {
                 ForEach(CharacterGuide.synthesis) { trait in
                     VStack(alignment: .leading, spacing: 4) {
@@ -82,6 +90,18 @@ struct GuideDetailView: View {
                     Text(section.inChrist)
                         .font(.system(.body, design: .serif))
                         .fixedSize(horizontal: false, vertical: true)
+                }
+                if let plan = ReadingPlans.plan(forGuideSection: section.id) {
+                    NavigationLink {
+                        ReadingPlanView(plan: plan)
+                    } label: {
+                        ReadingPlanRow(plan: plan, completed: model.completedReadings)
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Palette.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("guide.plan.\(plan.id)")
                 }
                 SectionLabel(title: "Affirmations to stand on", systemImage: "book.closed", color: Palette.gold)
                 ForEach(section.affirmationIDs, id: \.self) { id in

@@ -299,11 +299,13 @@ public struct AppData: Codable, Equatable, Sendable {
     public var practiceStats: [String: PracticeStats]
     /// The conversation with the companion.
     public var chat: [ChatMessage]
+    /// Ids of readings the person has marked complete.
+    public var completedReadings: [String]
 
     public init(schemaVersion: Int = AppData.currentSchemaVersion, profile: Profile = Profile(),
                 settings: UserSettings = UserSettings(), checkIns: [CheckIn] = [], reframes: [ReframeEntry] = [],
                 journal: [JournalEntry] = [], sessions: [PracticeSession] = [], wellbeing: [WHO5Result] = [],
-                favorites: [String] = [], practiceStats: [String: PracticeStats] = [:], chat: [ChatMessage] = []) {
+                favorites: [String] = [], practiceStats: [String: PracticeStats] = [:], chat: [ChatMessage] = [], completedReadings: [String] = []) {
         self.schemaVersion = schemaVersion
         self.profile = profile
         self.settings = settings
@@ -315,11 +317,12 @@ public struct AppData: Codable, Equatable, Sendable {
         self.favorites = favorites
         self.practiceStats = practiceStats
         self.chat = chat
+        self.completedReadings = completedReadings
     }
 
     private enum CodingKeys: String, CodingKey {
         case schemaVersion, profile, settings, checkIns, reframes, journal, sessions, wellbeing, favorites, practiceStats
-        case chat
+        case chat, completedReadings
     }
 
     /// Tolerant decoding: missing keys fall back to defaults so older files keep working.
@@ -336,6 +339,7 @@ public struct AppData: Codable, Equatable, Sendable {
         self.favorites = try c.decodeIfPresent([String].self, forKey: .favorites) ?? []
         self.practiceStats = try c.decodeIfPresent([String: PracticeStats].self, forKey: .practiceStats) ?? [:]
         self.chat = try c.decodeIfPresent([ChatMessage].self, forKey: .chat) ?? []
+        self.completedReadings = try c.decodeIfPresent([String].self, forKey: .completedReadings) ?? []
     }
 
     // MARK: Mutations used by the app

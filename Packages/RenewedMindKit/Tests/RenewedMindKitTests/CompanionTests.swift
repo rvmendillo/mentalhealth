@@ -212,3 +212,37 @@ final class FieldsPrincipleTests: XCTestCase {
         XCTAssertTrue(first?.detail.contains("I am the way and the truth and the life") == true)
     }
 }
+
+final class ReadingPlanTests: XCTestCase {
+    func testPlansLoadAndLinkToGuide() {
+        let plans = ReadingPlans.all
+        XCTAssertEqual(plans.count, 4)
+        for section in CharacterGuide.sections {
+            XCTAssertNotNil(ReadingPlans.plan(forGuideSection: section.id), section.id)
+        }
+        let ids = plans.flatMap(\.readings).map(\.id)
+        XCTAssertEqual(Set(ids).count, ids.count)
+    }
+
+    func testEveryReadingIsComplete() {
+        let library = TestSupport.library
+        for reading in ReadingPlans.all.flatMap(\.readings) {
+            XCTAssertGreaterThanOrEqual(reading.body.count, 2, reading.id)
+            for text in [reading.bigIdea, reading.verse, reading.tinyHabit, reading.makeItEasy, reading.reflection, reading.science] {
+                XCTAssertFalse(text.isEmpty, reading.id)
+            }
+            XCTAssertTrue(reading.habitStack.hasPrefix("After I") || reading.habitStack.hasPrefix("When I")
+                          || reading.habitStack.hasPrefix("Before I") || reading.habitStack.hasPrefix("After someone"), reading.id)
+            for id in reading.citations { XCTAssertNotNil(library.citation(id: id), "\(reading.id): \(id)") }
+        }
+    }
+
+    func testProgressAndNextReading() throws {
+        let plan = try XCTUnwrap(ReadingPlans.plan(id: "habits-of-grace"))
+        XCTAssertEqual(ReadingPlans.nextReading(in: plan, completed: [])?.id, plan.readings[0].id)
+        let done = Set(plan.readings.prefix(2).map(\.id))
+        XCTAssertEqual(ReadingPlans.nextReading(in: plan, completed: done)?.id, plan.readings[2].id)
+        XCTAssertEqual(ReadingPlans.progress(of: plan, completed: done), 2.0 / Double(plan.readings.count), accuracy: 0.001)
+        XCTAssertNil(ReadingPlans.nextReading(in: plan, completed: Set(plan.readings.map(\.id))))
+    }
+}
