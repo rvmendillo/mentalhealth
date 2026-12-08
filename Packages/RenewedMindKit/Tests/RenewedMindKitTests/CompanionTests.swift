@@ -204,3 +204,11 @@ final class ScriptureFieldsTests: XCTestCase {
         }
     }
 }
+
+final class FieldsPrincipleTests: XCTestCase {
+    func testOneTruthPrincipleLeads() {
+        let first = ScriptureFields.shared.principles.first
+        XCTAssertEqual(first?.title, "One truth, one source")
+        XCTAssertTrue(first?.detail.contains("I am the way and the truth and the life") == true)
+    }
+}
