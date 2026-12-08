@@ -11,27 +11,46 @@
 		08EE928C02B1BC15764687FE /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050BB7A417D4415C86456246 /* OnboardingView.swift */; };
 		098B73CC5991ED2428B7E150 /* CrisisResourcesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFF0FDCCF552C14BB9FAFFB /* CrisisResourcesView.swift */; };
 		0A894E50A14AEB9EC523C90F /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A7324FB8062DBC4AF469F22 /* Style.swift */; };
+		189084EB4F4E29C15B9B0AA8 /* RenewedMindKit in Frameworks */ = {isa = PBXBuildFile; productRef = E1A12A2C42413958C1946048 /* RenewedMindKit */; };
 		18C13C2D002F776F2B1D17AC /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 497D58C916C3FE024DA91AC9 /* KeychainStore.swift */; };
+		1A73654DDC43CF9070ABCA91 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6FB2C4D56E29F5FA1232772F /* SwiftUI.framework */; };
+		1E0F8EE7A2983C739D344797 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1230BE3E83B6003F6E19892F /* WidgetKit.framework */; };
 		362F03F82A214F50F44EEB65 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB157578DEC2C18A2A17DA17 /* InsightsView.swift */; };
 		4611A58C06A13BE0732627AF /* AIRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 268E829D377C10D6D229B14A /* AIRouter.swift */; };
+		5554DF2D4D1DC1E9EF7A13AB /* AudioPlaylistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2107D8BD3F84B03BBD6B9D4 /* AudioPlaylistView.swift */; };
 		55EDB8C5EC7D65588DA44D7A /* PracticesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E15B747C3F5B364A8F4C99D7 /* PracticesView.swift */; };
 		5A5D0F827B518C7E3C7E4F97 /* ReframeResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE964A0F8445A90BC916BB07 /* ReframeResultView.swift */; };
+		5F9A9BB981D3AF472FAE0722 /* AffirmationSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B012203C30DA9A407DB85E0 /* AffirmationSpeaker.swift */; };
+		68DE6054EB0664EC968C5805 /* OnDeviceCompanion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62500E5E261006A66CD593D /* OnDeviceCompanion.swift */; };
 		6FC0A43C08BA0624739F97E6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 81F7F31D89D62C54A451DD02 /* Assets.xcassets */; };
 		75E75D9C0B84971605F7A734 /* PracticeSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08420425487E8F41CCA949E5 /* PracticeSessionView.swift */; };
 		7FE3587C909EAD1E5CB24705 /* RenewedMindUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E812D6B855374A7C3ECBD04 /* RenewedMindUITests.swift */; };
+		85571A39F3B8FE8BD039E1E9 /* JournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62AF833F51755D6E2AEE20FD /* JournalView.swift */; };
 		85ECE356A27E3A150F116CE5 /* ScriptureViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7FD62439A61B014F96CB21 /* ScriptureViews.swift */; };
+		9D44604001F8F199C053420F /* RenewedMindWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 544DA2DB1D4E80C7E99C9C51 /* RenewedMindWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A4B1FE1AD07231D61ECE934E /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D6DA2340DDB6D7E3F8BC40F /* NotificationService.swift */; };
+		A6AFBF54C0E879B39154D6F3 /* MilestonesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E2BA9055269D2105642CC3 /* MilestonesView.swift */; };
 		BFD4580114126571D4C22969 /* OnDeviceReframer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F1611679F5C702BEC73B5B /* OnDeviceReframer.swift */; };
 		D0351DBA5D210E36826132FA /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D237996CB539AC547166292 /* AppModel.swift */; };
+		D970F25E372934AFA55F3C99 /* CompanionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 068F43626C02961E303A6791 /* CompanionView.swift */; };
 		DC9D840D360D3796340E2CAA /* RenewedMindApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AD4351693B21482F49E6457 /* RenewedMindApp.swift */; };
 		DF4829523E0F78396C7C5AE4 /* RenewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE487F507A1F7ADC0633AA10 /* RenewView.swift */; };
 		E1783C9C375736134BF6428B /* RenewedMindKit in Frameworks */ = {isa = PBXBuildFile; productRef = C5E5C6ACF51FB29DA3E54C5B /* RenewedMindKit */; };
+		E4DF630757320BB1214297D7 /* RenewedMindWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EFC69B62F630D9879CBE57A /* RenewedMindWidget.swift */; };
 		E897C835EE3DC66363C1566B /* CheckInSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7570DF2DA96C954B49A69157 /* CheckInSheet.swift */; };
 		EB71EDDFE2A1D0833859C1FA /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE4757844EDE282B53A9302B /* SettingsView.swift */; };
+		EE56ABC442EED23658371333 /* GuideViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03B4BDFEA5FAEA0261FAB358 /* GuideViews.swift */; };
 		F9DB26034E8AF449C0FD723C /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8617E0EFEAF40D4DE82AA6F0 /* LibraryView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		97581C32402A838881EC9442 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 42F23E8BE2CE281C6808FB3B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2816F644BE0E0A6CFE1084B6;
+			remoteInfo = RenewedMindWidget;
+		};
 		9D621E76F0EC8EA3FB518A8D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 42F23E8BE2CE281C6808FB3B /* Project object */;
@@ -41,16 +60,40 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		886C3DA0AD2C28F67880A0FB /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				9D44604001F8F199C053420F /* RenewedMindWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		00E2BA9055269D2105642CC3 /* MilestonesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilestonesView.swift; sourceTree = "<group>"; };
+		03B4BDFEA5FAEA0261FAB358 /* GuideViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideViews.swift; sourceTree = "<group>"; };
 		050BB7A417D4415C86456246 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		068F43626C02961E303A6791 /* CompanionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionView.swift; sourceTree = "<group>"; };
 		08420425487E8F41CCA949E5 /* PracticeSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSessionView.swift; sourceTree = "<group>"; };
+		1230BE3E83B6003F6E19892F /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		13D57FC4E3F87838562CF438 /* RenewedMindUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RenewedMindUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		16C91498727EC5EC0470D639 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		1CFF0FDCCF552C14BB9FAFFB /* CrisisResourcesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrisisResourcesView.swift; sourceTree = "<group>"; };
+		1EFC69B62F630D9879CBE57A /* RenewedMindWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenewedMindWidget.swift; sourceTree = "<group>"; };
 		268E829D377C10D6D229B14A /* AIRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIRouter.swift; sourceTree = "<group>"; };
 		30DB8186910A6103D466BDE3 /* RenewedMind.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RenewedMind.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3EC71ECCE0458B87BC6FD01B /* RenewedMindKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RenewedMindKit; path = Packages/RenewedMindKit; sourceTree = SOURCE_ROOT; };
 		497D58C916C3FE024DA91AC9 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		4A7324FB8062DBC4AF469F22 /* Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
+		4B012203C30DA9A407DB85E0 /* AffirmationSpeaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationSpeaker.swift; sourceTree = "<group>"; };
+		544DA2DB1D4E80C7E99C9C51 /* RenewedMindWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = RenewedMindWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		62AF833F51755D6E2AEE20FD /* JournalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalView.swift; sourceTree = "<group>"; };
+		6FB2C4D56E29F5FA1232772F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		7570DF2DA96C954B49A69157 /* CheckInSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckInSheet.swift; sourceTree = "<group>"; };
 		81F7F31D89D62C54A451DD02 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8617E0EFEAF40D4DE82AA6F0 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
@@ -59,17 +102,29 @@
 		913D6A7C3770111E7B023A4E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		9AD4351693B21482F49E6457 /* RenewedMindApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenewedMindApp.swift; sourceTree = "<group>"; };
 		9E812D6B855374A7C3ECBD04 /* RenewedMindUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenewedMindUITests.swift; sourceTree = "<group>"; };
+		A62500E5E261006A66CD593D /* OnDeviceCompanion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceCompanion.swift; sourceTree = "<group>"; };
 		AE487F507A1F7ADC0633AA10 /* RenewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenewView.swift; sourceTree = "<group>"; };
 		BD7FD62439A61B014F96CB21 /* ScriptureViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptureViews.swift; sourceTree = "<group>"; };
 		BF9545B2CF94095CEC9D4601 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		D1F1611679F5C702BEC73B5B /* OnDeviceReframer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceReframer.swift; sourceTree = "<group>"; };
 		DE964A0F8445A90BC916BB07 /* ReframeResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReframeResultView.swift; sourceTree = "<group>"; };
 		E15B747C3F5B364A8F4C99D7 /* PracticesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticesView.swift; sourceTree = "<group>"; };
+		E2107D8BD3F84B03BBD6B9D4 /* AudioPlaylistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlaylistView.swift; sourceTree = "<group>"; };
 		EB157578DEC2C18A2A17DA17 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
 		EE4757844EDE282B53A9302B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		B2C89FB3B75D39A0D0B68484 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				189084EB4F4E29C15B9B0AA8 /* RenewedMindKit in Frameworks */,
+				1E0F8EE7A2983C739D344797 /* WidgetKit.framework in Frameworks */,
+				1A73654DDC43CF9070ABCA91 /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E61F7908E65FCD3785942829 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -90,12 +145,29 @@
 			path = Renew;
 			sourceTree = "<group>";
 		};
+		1391E476F8C0E9ACB2C5C98D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				6FB2C4D56E29F5FA1232772F /* SwiftUI.framework */,
+				1230BE3E83B6003F6E19892F /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		1454ACC4F23B274393CD9AD2 /* Insights */ = {
 			isa = PBXGroup;
 			children = (
 				EB157578DEC2C18A2A17DA17 /* InsightsView.swift */,
 			);
 			path = Insights;
+			sourceTree = "<group>";
+		};
+		2BAFB526388778B67BE2ABE6 /* Milestones */ = {
+			isa = PBXGroup;
+			children = (
+				00E2BA9055269D2105642CC3 /* MilestonesView.swift */,
+			);
+			path = Milestones;
 			sourceTree = "<group>";
 		};
 		2EEDB1A962A0C906F87F3EE4 /* Help */ = {
@@ -132,13 +204,30 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		5B5224906F9EFBEE24A30C39 /* Guide */ = {
+			isa = PBXGroup;
+			children = (
+				03B4BDFEA5FAEA0261FAB358 /* GuideViews.swift */,
+			);
+			path = Guide;
+			sourceTree = "<group>";
+		};
 		5F0C274C5D096D16FD6E40D3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				30DB8186910A6103D466BDE3 /* RenewedMind.app */,
 				13D57FC4E3F87838562CF438 /* RenewedMindUITests.xctest */,
+				544DA2DB1D4E80C7E99C9C51 /* RenewedMindWidget.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		61FEBB0D46B497310A2F9138 /* Journal */ = {
+			isa = PBXGroup;
+			children = (
+				62AF833F51755D6E2AEE20FD /* JournalView.swift */,
+			);
+			path = Journal;
 			sourceTree = "<group>";
 		};
 		6BBCFD3280E11366B052BF65 /* RenewedMindUITests */ = {
@@ -155,6 +244,8 @@
 				9684CCFA37DE4A82FA84FE13 /* Packages */,
 				969B7B825C811AF7BA411958 /* RenewedMind */,
 				6BBCFD3280E11366B052BF65 /* RenewedMindUITests */,
+				C04A2DA77E7A991782AEBCA4 /* RenewedMindWidget */,
+				1391E476F8C0E9ACB2C5C98D /* Frameworks */,
 				5F0C274C5D096D16FD6E40D3 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -165,6 +256,14 @@
 				3EC71ECCE0458B87BC6FD01B /* RenewedMindKit */,
 			);
 			path = Packages;
+			sourceTree = "<group>";
+		};
+		968EBB5231A7D3666EB78E0C /* Companion */ = {
+			isa = PBXGroup;
+			children = (
+				068F43626C02961E303A6791 /* CompanionView.swift */,
+			);
+			path = Companion;
 			sourceTree = "<group>";
 		};
 		969B7B825C811AF7BA411958 /* RenewedMind */ = {
@@ -179,6 +278,14 @@
 			path = RenewedMind;
 			sourceTree = "<group>";
 		};
+		A530C09B00FBC987CEC5F121 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				E2107D8BD3F84B03BBD6B9D4 /* AudioPlaylistView.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
 		B8E094EB89C478627E79C11C /* Today */ = {
 			isa = PBXGroup;
 			children = (
@@ -186,6 +293,15 @@
 				BF9545B2CF94095CEC9D4601 /* TodayView.swift */,
 			);
 			path = Today;
+			sourceTree = "<group>";
+		};
+		C04A2DA77E7A991782AEBCA4 /* RenewedMindWidget */ = {
+			isa = PBXGroup;
+			children = (
+				16C91498727EC5EC0470D639 /* Info.plist */,
+				1EFC69B62F630D9879CBE57A /* RenewedMindWidget.swift */,
+			);
+			path = RenewedMindWidget;
 			sourceTree = "<group>";
 		};
 		D0F767FB2B90D1313877986F /* Practices */ = {
@@ -216,9 +332,11 @@
 		D90D22CAAA2C7C222D4B3EC8 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				4B012203C30DA9A407DB85E0 /* AffirmationSpeaker.swift */,
 				268E829D377C10D6D229B14A /* AIRouter.swift */,
 				497D58C916C3FE024DA91AC9 /* KeychainStore.swift */,
 				8D6DA2340DDB6D7E3F8BC40F /* NotificationService.swift */,
+				A62500E5E261006A66CD593D /* OnDeviceCompanion.swift */,
 				D1F1611679F5C702BEC73B5B /* OnDeviceReframer.swift */,
 			);
 			path = Services;
@@ -235,10 +353,15 @@
 		E008E667462A7020A931DF10 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				A530C09B00FBC987CEC5F121 /* Audio */,
+				968EBB5231A7D3666EB78E0C /* Companion */,
 				D173DD0C34A1F49A8B3A9A63 /* Components */,
+				5B5224906F9EFBEE24A30C39 /* Guide */,
 				2EEDB1A962A0C906F87F3EE4 /* Help */,
 				1454ACC4F23B274393CD9AD2 /* Insights */,
+				61FEBB0D46B497310A2F9138 /* Journal */,
 				D9E8859B26A02A96A2015AFE /* Library */,
+				2BAFB526388778B67BE2ABE6 /* Milestones */,
 				3246A8A9BBD1D69931FD47B8 /* Onboarding */,
 				D0F767FB2B90D1313877986F /* Practices */,
 				0F1D60352514DD9698FA4100 /* Renew */,
@@ -251,6 +374,25 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2816F644BE0E0A6CFE1084B6 /* RenewedMindWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2107FAD67B1590830720EF65 /* Build configuration list for PBXNativeTarget "RenewedMindWidget" */;
+			buildPhases = (
+				064B239F1A19BF16DCE6696D /* Sources */,
+				B2C89FB3B75D39A0D0B68484 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RenewedMindWidget;
+			packageProductDependencies = (
+				E1A12A2C42413958C1946048 /* RenewedMindKit */,
+			);
+			productName = RenewedMindWidget;
+			productReference = 544DA2DB1D4E80C7E99C9C51 /* RenewedMindWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		B9B8D76CEFFDBB43792EE391 /* RenewedMindUITests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D7650B47476DB0BAAE7FC47A /* Build configuration list for PBXNativeTarget "RenewedMindUITests" */;
@@ -276,10 +418,12 @@
 				50A1FF9577639E6297032E67 /* Sources */,
 				309E6FE11AC527715ABD97F3 /* Resources */,
 				E61F7908E65FCD3785942829 /* Frameworks */,
+				886C3DA0AD2C28F67880A0FB /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5EE8F862C4520DA80B09BDE7 /* PBXTargetDependency */,
 			);
 			name = RenewedMind;
 			packageProductDependencies = (
@@ -296,8 +440,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					2816F644BE0E0A6CFE1084B6 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					B9B8D76CEFFDBB43792EE391 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -327,6 +475,7 @@
 			projectRoot = "";
 			targets = (
 				FD90EEE834FE6E0442E2928B /* RenewedMind */,
+				2816F644BE0E0A6CFE1084B6 /* RenewedMindWidget */,
 				B9B8D76CEFFDBB43792EE391 /* RenewedMindUITests */,
 			);
 		};
@@ -344,6 +493,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		064B239F1A19BF16DCE6696D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4DF630757320BB1214297D7 /* RenewedMindWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		1C10085E1FDAFDDD3BC6F272 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -357,13 +514,20 @@
 			buildActionMask = 2147483647;
 			files = (
 				4611A58C06A13BE0732627AF /* AIRouter.swift in Sources */,
+				5F9A9BB981D3AF472FAE0722 /* AffirmationSpeaker.swift in Sources */,
 				D0351DBA5D210E36826132FA /* AppModel.swift in Sources */,
+				5554DF2D4D1DC1E9EF7A13AB /* AudioPlaylistView.swift in Sources */,
 				E897C835EE3DC66363C1566B /* CheckInSheet.swift in Sources */,
+				D970F25E372934AFA55F3C99 /* CompanionView.swift in Sources */,
 				098B73CC5991ED2428B7E150 /* CrisisResourcesView.swift in Sources */,
+				EE56ABC442EED23658371333 /* GuideViews.swift in Sources */,
 				362F03F82A214F50F44EEB65 /* InsightsView.swift in Sources */,
+				85571A39F3B8FE8BD039E1E9 /* JournalView.swift in Sources */,
 				18C13C2D002F776F2B1D17AC /* KeychainStore.swift in Sources */,
 				F9DB26034E8AF449C0FD723C /* LibraryView.swift in Sources */,
+				A6AFBF54C0E879B39154D6F3 /* MilestonesView.swift in Sources */,
 				A4B1FE1AD07231D61ECE934E /* NotificationService.swift in Sources */,
+				68DE6054EB0664EC968C5805 /* OnDeviceCompanion.swift in Sources */,
 				BFD4580114126571D4C22969 /* OnDeviceReframer.swift in Sources */,
 				08EE928C02B1BC15764687FE /* OnboardingView.swift in Sources */,
 				75E75D9C0B84971605F7A734 /* PracticeSessionView.swift in Sources */,
@@ -386,9 +550,52 @@
 			target = FD90EEE834FE6E0442E2928B /* RenewedMind */;
 			targetProxy = 9D621E76F0EC8EA3FB518A8D /* PBXContainerItemProxy */;
 		};
+		5EE8F862C4520DA80B09BDE7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2816F644BE0E0A6CFE1084B6 /* RenewedMindWidget */;
+			targetProxy = 97581C32402A838881EC9442 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		097D624C22DF48170A6C50B0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RenewedMindWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.renewedmind.app.widget;
+				PRODUCT_NAME = RenewedMindWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		397E111750A76A74BFEB579B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RenewedMindWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.renewedmind.app.widget;
+				PRODUCT_NAME = RenewedMindWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		411648F01B89991C58EE08F5 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -614,6 +821,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		2107FAD67B1590830720EF65 /* Build configuration list for PBXNativeTarget "RenewedMindWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				397E111750A76A74BFEB579B /* Debug */,
+				097D624C22DF48170A6C50B0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		7CD4F70F669903CBD97A59F1 /* Build configuration list for PBXNativeTarget "RenewedMind" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -643,6 +859,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		C5E5C6ACF51FB29DA3E54C5B /* RenewedMindKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RenewedMindKit;
+		};
+		E1A12A2C42413958C1946048 /* RenewedMindKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = RenewedMindKit;
 		};
