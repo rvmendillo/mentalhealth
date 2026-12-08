@@ -37,7 +37,7 @@ struct GuideListView: View {
                 }
             }
         }
-        .navigationTitle("Who God made you to be")
+        .navigationTitle("Who Almighty God made you to be")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

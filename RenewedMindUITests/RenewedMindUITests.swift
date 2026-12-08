@@ -308,7 +308,7 @@ final class RenewedMindUITests: XCTestCase {
     func testCharacterGuideSections() {
         launch()
         tapTab("Library")
-        let link = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Who God made you to be")).firstMatch
+        let link = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Who Almighty God made you to be")).firstMatch
         reveal(link)
         link.tap()
         let hsp = element("guide.highly-sensitive")

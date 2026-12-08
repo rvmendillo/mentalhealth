@@ -111,10 +111,10 @@ public enum DistortionCatalog {
             summary: "Predicting that things will turn out badly, as if the future were already decided.",
             example: "“This interview is going to go terribly.”",
             question: "What is the most likely outcome — not the worst? How accurate have past predictions been?",
-            reframeTip: "Focus on today's next step and entrust tomorrow to God.",
+            reframeTip: "Focus on today's next step and entrust tomorrow to Almighty God.",
             affirmationID: "peace-matthew-6-34",
             reframes: [
-                "I don't know how this will turn out. I can take the next small step today and trust God with tomorrow.",
+                "I don't know how this will turn out. I can take the next small step today and trust Almighty God with tomorrow.",
                 "My prediction isn't a fact. The future holds more possibilities than my fear can see right now.",
             ]),
         .catastrophizing: DistortionInfo(
@@ -126,7 +126,7 @@ public enum DistortionCatalog {
             affirmationID: "strength-2corinthians-4-8-9",
             reframes: [
                 "This is hard, and it is not the end. I've gotten through hard things before, and I'm not facing this alone.",
-                "Even if the worst happened, I would find a way through with God's help and the people around me — and the worst isn't the most likely outcome.",
+                "Even if the worst happened, I would find a way through with Almighty God's help and the people around me — and the worst isn't the most likely outcome.",
             ]),
         .emotionalReasoning: DistortionInfo(
             name: "Emotional Reasoning",

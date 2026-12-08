@@ -53,17 +53,17 @@ public struct AffirmationPlaylist: Equatable, Sendable, Identifiable {
         var intro: String {
             switch self {
             case .morning: return "Good morning. Take a slow breath. These words are anchored in Scripture, and their strength comes from Christ, not from us."
-            case .identity: return "Let's rest in what God says is true about you. Breathe slowly, and let each word land."
-            case .peace: return "You are not alone in this moment. Breathe in slowly, and breathe out longer. Let God's peace stand guard."
+            case .identity: return "Let's rest in what Almighty God says is true about you. Breathe slowly, and let each word land."
+            case .peace: return "You are not alone in this moment. Breathe in slowly, and breathe out longer. Let Almighty God's peace stand guard."
             case .strength: return "When your strength runs out, His does not. Listen, and receive."
-            case .evening: return "The day is done. Hand it to God. Let your body grow heavy and your breathing slow."
+            case .evening: return "The day is done. Hand it to Almighty God. Let your body grow heavy and your breathing slow."
             }
         }
 
         var closing: String {
             switch self {
             case .evening: return "I will lie down and sleep in peace. Amen."
-            default: return "May the God of hope fill you with joy and peace. Amen."
+            default: return "May Almighty God, the God of hope, fill you with joy and peace. Amen."
             }
         }
     }

@@ -19,7 +19,7 @@ public enum CheckInFactor: String, Codable, CaseIterable, Sendable, Identifiable
         case .conflict: return "Conflict"
         case .grieving: return "Grieving"
         case .overwhelmed: return "Overwhelmed"
-        case .spirituallyDry: return "Far from God"
+        case .spirituallyDry: return "Far from Almighty God"
         case .selfCritical: return "Hard on myself"
         case .rested: return "Rested"
         case .connected: return "Connected"

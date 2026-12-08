@@ -59,7 +59,7 @@ struct LibraryView: View {
             }
             SectionLabel(title: "Explore", systemImage: "safari")
             VStack(spacing: 10) {
-                exploreLink("Who God made you to be", "Highly sensitive, high-character, and radiant people: traits, habits, lifestyle.", "person.2.wave.2") {
+                exploreLink("Who Almighty God made you to be", "Highly sensitive, high-character, and radiant people: traits, habits, lifestyle.", "person.2.wave.2") {
                     GuideListView()
                 }
                 .accessibilityIdentifier("library.guide")
@@ -302,7 +302,7 @@ struct WordStudyPrinciplesView: View {
         Principle(title: "Avoid the root fallacy", detail: "A word's origin isn't its “real” meaning. Greek dunamis gave English “dynamite,” but Paul wasn't thinking of explosives."),
         Principle(title: "Check the sources", detail: "Every verse here is quoted exactly from the Berean Standard Bible, and every Hebrew and Greek word is checked against Strong's Concordance and the Berean interlinear to confirm it appears in that verse."),
         Principle(title: "Say how sure we are", detail: "When a derivation is traditional or debated, we attribute it (for example, “Strong's links…”) instead of stating it as settled fact."),
-        Principle(title: "Let truth heal", detail: "The goal of word study isn't trivia — it's understanding God's Word more truly, so that truth can renew the mind (Romans 12:2)."),
+        Principle(title: "Let truth heal", detail: "The goal of word study isn't trivia — it's understanding Almighty God's Word more truly, so that truth can renew the mind (Romans 12:2)."),
     ]
 
     var body: some View {

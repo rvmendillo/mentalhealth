@@ -11,6 +11,15 @@ final class AffirmationSourceTests: XCTestCase {
         }
     }
 
+    /// Our own wording names "Almighty God" or "Christ", never a bare "Lord" (Scripture quotes are untouched).
+    func testAffirmationsNameAlmightyGodOrChrist() {
+        for a in TestSupport.library.affirmations {
+            let text = a.affirmation
+            XCTAssertTrue(text.contains("Almighty God") || text.contains("Christ"), "\(a.id): \(text)")
+            XCTAssertFalse(text.contains("Lord") || text.contains("Jesus"), "\(a.id): \(text)")
+        }
+    }
+
     func testNoSelfSufficientSlogans() {
         for a in TestSupport.library.affirmations {
             let lower = a.affirmation.lowercased()
