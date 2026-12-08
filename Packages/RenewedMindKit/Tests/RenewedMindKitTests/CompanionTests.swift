@@ -172,3 +172,35 @@ final class JournalPromptTests: XCTestCase {
         XCTAssertTrue(entry.isFreeJournal)
     }
 }
+
+final class ScriptureFieldsTests: XCTestCase {
+    func testFieldsLoadAndAreComplete() throws {
+        let content = ScriptureFields.shared
+        XCTAssertGreaterThanOrEqual(content.fields.count, 25)
+        XCTAssertEqual(Set(content.fields.map(\.id)).count, content.fields.count)
+        for field in content.fields {
+            for text in [field.title, field.reference, field.verse, field.connection, field.analysis, field.practice, field.limits] {
+                XCTAssertFalse(text.trimmingCharacters(in: .whitespaces).isEmpty, field.id)
+            }
+        }
+        let groups = content.groups.map(\.name)
+        XCTAssertTrue(groups.contains("Natural sciences"))
+        XCTAssertTrue(groups.contains("Formal sciences"))
+        XCTAssertEqual(content.groups.flatMap(\.fields).count, content.fields.count)
+    }
+
+    func testOneOverXMeditation() throws {
+        let meditation = try XCTUnwrap(ScriptureFields.shared.meditations.first { $0.id == "limit-of-one-over-x" })
+        XCTAssertEqual(meditation.reference, "John 3:30")
+        XCTAssertEqual(meditation.verse, "He must increase; I must decrease.")
+        XCTAssertTrue(meditation.honestNote.contains("isn't a mathematical proof"))
+    }
+
+    func testOurWordingAvoidsBareLord() {
+        for field in ScriptureFields.shared.fields {
+            for text in [field.analysis, field.practice, field.limits] {
+                XCTAssertFalse(text.contains(" the Lord") || text.contains(" the LORD"), "\(field.id): \(text)")
+            }
+        }
+    }
+}

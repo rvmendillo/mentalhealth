@@ -1,0 +1,397 @@
+{
+  "principles": [
+    {
+      "title": "Two books",
+      "detail": "Christians have long spoken of Almighty God's two books: Scripture and creation. Both come from the same Author, so honest study of either need not fear the other (Psalm 19; Romans 1:20)."
+    },
+    {
+      "title": "Why science is possible",
+      "detail": "Science assumes the world is orderly, knowable, and worth studying. Many founders of modern science grounded those assumptions in faith in a rational Creator."
+    },
+    {
+      "title": "The glory of searching",
+      "detail": "\"It is the glory of God to conceal a matter and the glory of kings to search it out\" (Proverbs 25:2). Discovery can be an act of worship."
+    },
+    {
+      "title": "Honest limits",
+      "detail": "Scripture is not a science textbook, and reading modern theories into ancient texts can mislead. The connections here are about meaning, purpose, and wisdom, not about replacing the methods of each field."
+    },
+    {
+      "title": "One center",
+      "detail": "In Christ \"are hidden all the treasures of wisdom and knowledge\" (Colossians 2:3). Every field can become a way to love Almighty God with all your mind."
+    }
+  ],
+  "meditations": [
+    {
+      "id": "limit-of-one-over-x",
+      "title": "As the self approaches zero",
+      "formula": "lim (x → 0⁺) 1/x = +∞",
+      "reference": "John 3:30",
+      "verse": "He must increase; I must decrease.",
+      "body": [
+        "In calculus, as x gets closer and closer to 0 from the positive side, 1/x grows without bound. The smaller x becomes, the larger 1/x becomes.",
+        "Let x stand for the self, our ego, our need to be the center. John the Baptist said of Jesus, \"He must increase; I must decrease.\" As the self decreases, our life in Christ increases.",
+        "The direction of approach matters. From the right, 1/x rises toward +∞. From the left, it falls toward −∞. The same nearness, approached from a different direction, leads somewhere very different. How we come to Almighty God matters, not only how close we get. Scripture places eternal pleasures at His right hand (Psalm 16:11).",
+        "And x never reaches 0, because 1/0 is undefined. In this life we keep drawing nearer without fully arriving. \"Now we see but a dim reflection as in a mirror; then we shall see face to face\" (1 Corinthians 13:12)."
+      ],
+      "honestNote": "This is a meditation, a picture that illustrates a biblical truth. It isn't a mathematical proof of anything spiritual, and the mathematics stands on its own. Limits are foundational to calculus and analysis, though not to every branch of mathematics.",
+      "related": [
+        "Psalm 16:11",
+        "1 Corinthians 13:12"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "mathematics",
+      "group": "Formal sciences",
+      "title": "Mathematics",
+      "symbol": "function",
+      "reference": "Isaiah 40:26",
+      "verse": "Lift up your eyes on high: Who created all these? He leads forth the starry host by number; He calls each one by name.",
+      "connection": "Creation is ordered and countable, and its order can be known.",
+      "analysis": "Mathematics works because the world is consistent: the same law holds here and on a distant star. Scripture pictures a Creator who \"leads forth the starry host by number.\" Many mathematicians have felt that they discover, rather than invent, mathematical truth. That fits a world made by a rational, faithful Creator whose mind we can partly trace.",
+      "practice": "When a proof or pattern surprises you with its beauty, pause and give thanks to Almighty God for a world that makes sense.",
+      "limits": "The Bible doesn't teach mathematics, and believers and non-believers do mathematics in the same way. The connection is about why math is possible and meaningful, not about its methods.",
+      "people": [
+        "Blaise Pascal: mathematician and physicist who wrote the Pensées.",
+        "Leonhard Euler: one of history's most prolific mathematicians, and a devout Christian.",
+        "Georg Cantor: founder of set theory, who linked the \"absolute infinite\" to God."
+      ]
+    },
+    {
+      "id": "logic",
+      "group": "Formal sciences",
+      "title": "Logic and philosophy",
+      "symbol": "brain",
+      "reference": "John 1:1",
+      "verse": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+      "connection": "In the beginning was the Logos: the Word, reason, and meaning.",
+      "analysis": "The Greek word logos means word, reason, and account. John calls Christ the Logos, the source of all meaning. Philosophy asks what is real, what is true, and what is good. Scripture says those questions meet in a Person. That is why Christians have long seen reason as a gift to use, not a threat to faith.",
+      "practice": "Bring your hardest questions to Christ honestly. Faith seeks understanding; it doesn't have to fear it.",
+      "limits": "John wasn't writing a logic textbook, and philosophers debate how faith and reason relate. Arguments for faith persuade some people and not others."
+    },
+    {
+      "id": "statistics",
+      "group": "Formal sciences",
+      "title": "Probability and statistics",
+      "symbol": "chart.bar.xaxis",
+      "reference": "Proverbs 16:33",
+      "verse": "The lot is cast into the lap, but its every decision is from the LORD.",
+      "connection": "Chance is real to us, yet nothing is outside Almighty God's care.",
+      "analysis": "Probability models what we can't predict one case at a time, like a coin toss, a gene, or a market. Proverbs says the lot falls by chance, yet its outcome rests with Almighty God. Both are true at once: randomness is a real feature of our knowledge, and Almighty God is sovereign over all of it. This frees us to plan wisely without needing to control everything.",
+      "practice": "Make your best plan with the evidence you have, then entrust the outcome to Almighty God.",
+      "limits": "This proverb is not a theory of probability, and it doesn't mean every event is a direct message. It speaks to trust, not to calculation."
+    },
+    {
+      "id": "computing",
+      "group": "Formal sciences",
+      "title": "Computer science and information",
+      "symbol": "cpu",
+      "reference": "1 Corinthians 14:40",
+      "verse": "But everything must be done in a proper and orderly manner.",
+      "connection": "Order, structure, and clear communication serve people well.",
+      "analysis": "Computing is the art of ordered steps and clear information. Paul's call for things to be done \"in a proper and orderly manner\" was about worship, but the principle is wide: good order serves people. Technology is a powerful tool for good or harm. Scripture asks what it does to our attention, our relationships, and the vulnerable.",
+      "practice": "Use technology on purpose: let your first and last screens of the day be Scripture and the people you love.",
+      "limits": "The verse is about orderly worship, not software. The application here is a principle, not a direct teaching."
+    },
+    {
+      "id": "physics",
+      "group": "Natural sciences",
+      "title": "Physics",
+      "symbol": "atom",
+      "reference": "Colossians 1:17",
+      "verse": "He is before all things, and in Him all things hold together.",
+      "connection": "In Christ all things hold together.",
+      "analysis": "Physics finds that the universe runs on stable, elegant laws, from gravity to quantum mechanics. Colossians says that in Christ \"all things hold together.\" Christians don't treat this as a replacement for physics. They see it as the reason there are laws to discover at all. Many founders of modern physics saw their work as tracing the Creator's design.",
+      "practice": "Next time you notice something reliable, like sunrise, gravity, or your own heartbeat, thank Almighty God for His faithfulness.",
+      "limits": "Colossians makes a theological claim, not a physical model. It doesn't predict any experiment, and physics neither proves nor disproves it.",
+      "people": [
+        "Johannes Kepler: discovered the laws of planetary motion and saw astronomy as worship.",
+        "Isaac Newton: formulated the laws of motion and gravitation, and wrote extensively on Scripture.",
+        "James Clerk Maxwell: unified electricity and magnetism; a committed Christian."
+      ]
+    },
+    {
+      "id": "astronomy",
+      "group": "Natural sciences",
+      "title": "Astronomy and cosmology",
+      "symbol": "sparkles",
+      "reference": "Psalm 19:1",
+      "verse": "The heavens declare the glory of God; the skies proclaim the work of His hands.",
+      "connection": "The heavens declare the glory of God.",
+      "analysis": "Astronomy has shown a universe vast beyond imagining: billions of galaxies, each with billions of stars. The psalmist saw only a fraction of it and still worshiped. Modern cosmology finds that the universe had a beginning. Georges Lemaître, a Catholic priest and physicist, first proposed the theory now called the Big Bang.",
+      "practice": "Step outside tonight, look up for one minute, and let wonder turn into praise.",
+      "limits": "Scripture describes the sky as people saw it, not in scientific terms. Faith doesn't depend on any one cosmological model, and the science should be judged on its evidence.",
+      "people": [
+        "Georges Lemaître: Catholic priest who first proposed the expanding universe and its beginning."
+      ]
+    },
+    {
+      "id": "chemistry",
+      "group": "Natural sciences",
+      "title": "Chemistry and matter",
+      "symbol": "flask",
+      "reference": "Hebrews 11:3",
+      "verse": "By faith we understand that the universe was formed at God’s command, so that what is seen was not made out of what was visible.",
+      "connection": "The visible world is made from what is not visible.",
+      "analysis": "Chemistry studies how invisible atoms and bonds make up everything we see. Hebrews says \"what is seen was not made out of what was visible.\" The writer meant creation by Almighty God's word, not atomic theory. Still, the phrase captures something chemists know: the visible world rests on a hidden, ordered structure.",
+      "practice": "Remember that unseen things are real. Almighty God's work in you is real even when you can't see it yet.",
+      "limits": "Hebrews isn't describing atoms. It's a statement of faith about creation, and reading modern chemistry into it would be a stretch.",
+      "people": [
+        "Robert Boyle: a founder of modern chemistry and a devout Christian.",
+        "Michael Faraday: pioneer of electrochemistry and electromagnetism; a lifelong, devout believer."
+      ]
+    },
+    {
+      "id": "earth",
+      "group": "Natural sciences",
+      "title": "Earth science",
+      "symbol": "globe.americas",
+      "reference": "Job 38:4",
+      "verse": "Where were you when I laid the foundations of the earth? Tell Me, if you have understanding.",
+      "connection": "Humility before a world older and greater than we are.",
+      "analysis": "Geology reads the earth's long history in rock layers, plates, and oceans. In Job, Almighty God asks, \"Where were you when I laid the foundations of the earth?\" It's a call to humility. The more we learn about deep time and the planet's systems, the smaller and more cared-for we seem.",
+      "practice": "When you feel you must understand everything, remember Job: you can trust the One who laid the foundations.",
+      "limits": "Christians hold different views on the age of the earth. This connection is about humility and wonder, not a particular timeline."
+    },
+    {
+      "id": "ecology",
+      "group": "Natural sciences",
+      "title": "Ecology and the environment",
+      "symbol": "leaf",
+      "reference": "Genesis 2:15",
+      "verse": "Then the LORD God took the man and placed him in the Garden of Eden to cultivate and keep it.",
+      "connection": "Humanity is placed in creation to cultivate it and keep it.",
+      "analysis": "Ecology shows how living things depend on each other. In Genesis, Almighty God places humans in the garden \"to cultivate and keep it.\" That means work and care, use and protection. The call to \"rule\" in Genesis 1 is a call to rule as Almighty God does: wisely and for the good of what is ruled.",
+      "practice": "Care for one small part of creation this week: a plant, a garden, a park, or less waste.",
+      "limits": "Scripture doesn't give environmental policy, and Christians disagree about specific approaches. The shared principle is stewardship."
+    },
+    {
+      "id": "biology",
+      "group": "Life and health",
+      "title": "Biology and genetics",
+      "symbol": "allergens",
+      "reference": "Psalm 139:13",
+      "verse": "For You formed my inmost being; You knit me together in my mother’s womb.",
+      "connection": "You knit me together in my mother's womb.",
+      "analysis": "Biology and genetics reveal astonishing complexity in every living cell, and each human genome is unique. The psalmist describes being \"knit together\" in the womb. That's poetry, but it fits what developmental biology shows: an intricate, ordered process forming a person. Gregor Mendel, the founder of genetics, was an Augustinian friar.",
+      "practice": "Thank Almighty God for one part of your body that works without your effort: your breath, your heartbeat, your healing skin.",
+      "limits": "Psalm 139 is poetry about Almighty God's intimate care, not a biology lesson. Questions about how life developed are discussed thoughtfully among Christians.",
+      "people": [
+        "Gregor Mendel: friar whose pea experiments founded genetics.",
+        "Francis Collins: led the Human Genome Project; a committed Christian."
+      ]
+    },
+    {
+      "id": "medicine",
+      "group": "Life and health",
+      "title": "Medicine and nursing",
+      "symbol": "cross.case",
+      "reference": "Luke 10:34",
+      "verse": "He went to him and bandaged his wounds, pouring on oil and wine. Then he put him on his own animal, brought him to an inn, and took care of him.",
+      "connection": "Caring for the wounded is love in action.",
+      "analysis": "In Jesus' parable, the Samaritan bandages wounds, pours on oil and wine, and pays for care. Early Christians founded hospitals and cared for the sick during plagues when others fled. Modern nursing grew in part from Florence Nightingale's sense of calling. Medicine and prayer are partners, not rivals.",
+      "practice": "Take your health seriously as stewardship: see a doctor when you need one, and pray as well.",
+      "limits": "Faith is not a substitute for medical care, and Scripture doesn't teach medical technique. Both prayer and good medicine honor Almighty God.",
+      "people": [
+        "Florence Nightingale: founder of modern nursing, who described her work as a call from God."
+      ]
+    },
+    {
+      "id": "psychology",
+      "group": "Life and health",
+      "title": "Psychology and neuroscience",
+      "symbol": "brain.head.profile",
+      "reference": "Romans 12:2",
+      "verse": "Do not be conformed to this world, but be transformed by the renewing of your mind. Then you will be able to test and approve what is the good, pleasing, and perfect will of God.",
+      "connection": "Be transformed by the renewing of your mind.",
+      "analysis": "Neuroscience shows the brain is plastic: repeated thoughts and habits reshape it. Cognitive therapy helps people notice and test distorted thoughts. Paul wrote, \"be transformed by the renewing of your mind,\" long before either field existed. This app is built on that meeting point: evidence-based tools and the truth of Christ together.",
+      "practice": "When a harsh thought comes, test it: is it true, kind, and from Almighty God? Then choose a truer thought.",
+      "limits": "Paul wasn't describing neuroplasticity. The overlap is real but should not be overstated. Serious mental illness needs professional care, not willpower alone."
+    },
+    {
+      "id": "fitness",
+      "group": "Life and health",
+      "title": "Nutrition, sleep, and exercise",
+      "symbol": "figure.run",
+      "reference": "1 Corinthians 6:19",
+      "verse": "Do you not know that your body is a temple of the Holy Spirit who is in you, whom you have received from God? You are not your own;",
+      "connection": "Your body is a temple of the Holy Spirit.",
+      "analysis": "Research consistently links sleep, movement, and good food with better mood and longer life. Paul calls the body \"a temple of the Holy Spirit.\" That gives care for the body dignity: it is not vanity, it is stewardship. In 1 Timothy, Paul also keeps it in proportion: exercise has value, and godliness has more.",
+      "practice": "Choose one act of care for your body today: a walk, a glass of water, or going to bed on time.",
+      "limits": "The passage addresses sexual ethics in context. Applying it to health more broadly is a common, reasonable extension, not its first meaning."
+    },
+    {
+      "id": "sociology",
+      "group": "Human and social sciences",
+      "title": "Sociology and community",
+      "symbol": "person.3",
+      "reference": "1 Corinthians 12:12",
+      "verse": "The body is a unit, though it is composed of many parts. And although its parts are many, they all form one body. So it is with Christ.",
+      "connection": "Many parts, one body.",
+      "analysis": "Sociology studies how groups, roles, and institutions shape us. Paul describes the church as one body with many parts, each needed. Research on loneliness and belonging says the same: we flourish in communities where we are known and needed.",
+      "practice": "Ask yourself which part you play in your community, and who might need you this week.",
+      "limits": "Paul is describing the church, not society in general. The principle of interdependence applies widely, but the passage has a specific setting."
+    },
+    {
+      "id": "anthropology",
+      "group": "Human and social sciences",
+      "title": "Anthropology and cultures",
+      "symbol": "person.2.wave.2",
+      "reference": "Acts 17:26",
+      "verse": "From one man He made every nation of men, that they should inhabit the whole earth;",
+      "connection": "From one man He made every nation.",
+      "analysis": "Anthropology studies the variety of human cultures. Paul told the philosophers in Athens that Almighty God made every nation from one man. Genetics agrees that all humans are one closely related family. Every culture carries the image of Almighty God, and none is superior in worth.",
+      "practice": "Learn something about a culture different from yours, and look for Almighty God's image there.",
+      "limits": "Acts 17 is a sermon, not a genetics paper. The shared point is human unity and equal dignity."
+    },
+    {
+      "id": "economics",
+      "group": "Human and social sciences",
+      "title": "Economics and work",
+      "symbol": "chart.line.uptrend.xyaxis",
+      "reference": "Proverbs 21:5",
+      "verse": "The plans of the diligent bring plenty, as surely as haste leads to poverty.",
+      "connection": "Diligent planning bears fruit; haste leads to want.",
+      "analysis": "Economics studies how people use limited resources. Proverbs praises diligence, planning, honest measures, and generosity, and warns against haste and greed. Research on well-being finds that money beyond basic needs matters less than relationships and generosity. That's an old biblical theme.",
+      "practice": "Make one small plan this week: a budget line, a savings step, or a gift to someone in need.",
+      "limits": "Proverbs are general wisdom, not guarantees. Faithful, diligent people still face poverty. Scripture doesn't endorse any single economic system."
+    },
+    {
+      "id": "law",
+      "group": "Human and social sciences",
+      "title": "Law and justice",
+      "symbol": "building.columns",
+      "reference": "Micah 6:8",
+      "verse": "He has shown you, O man, what is good. And what does the LORD require of you but to act justly, to love mercy, and to walk humbly with your God?",
+      "connection": "Act justly, love mercy, walk humbly.",
+      "analysis": "Law seeks fair rules and fair judgment. Micah sums up what Almighty God requires: justice, mercy, and humility. Many legal traditions draw on biblical ideas, such as equal weights and measures, protection for the poor and the stranger, and no partiality in judgment.",
+      "practice": "Look for one way to treat someone more fairly or more mercifully today.",
+      "limits": "Modern legal systems have many sources, and Christians disagree on how biblical law applies today. Micah gives the heart of justice, not a legal code."
+    },
+    {
+      "id": "civics",
+      "group": "Human and social sciences",
+      "title": "Government and civic life",
+      "symbol": "flag",
+      "reference": "Jeremiah 29:7",
+      "verse": "Seek the prosperity of the city to which I have sent you as exiles. Pray to the LORD on its behalf, for if it prospers, you too will prosper.",
+      "connection": "Seek the welfare of the city where you live.",
+      "analysis": "Jeremiah told exiles in Babylon to seek the good of a city that wasn't their own, and to pray for it. That's a model of civic life: neither withdrawal nor domination, but faithful service. Christians are called to be good neighbors and citizens wherever they are.",
+      "practice": "Pray for your city by name, and find one way to serve it.",
+      "limits": "This was written to a specific community in exile. It gives a posture of service, not a political program."
+    },
+    {
+      "id": "history",
+      "group": "Human and social sciences",
+      "title": "History",
+      "symbol": "clock.arrow.circlepath",
+      "reference": "Deuteronomy 32:7",
+      "verse": "Remember the days of old; consider the years long past. Ask your father, and he will tell you, your elders, and they will inform you.",
+      "connection": "Remember the days of old.",
+      "analysis": "Scripture is full of remembering: telling the next generation what Almighty God has done. History gives perspective. Our moment isn't the first hard one, and people before us endured and found grace. Remembering also guards against repeating old wrongs.",
+      "practice": "Ask an older person about a hard season they came through and what helped them.",
+      "limits": "Biblical history and academic history use different methods. Remembering faithfully includes honesty about failures, including the church's."
+    },
+    {
+      "id": "language",
+      "group": "Human and social sciences",
+      "title": "Language and linguistics",
+      "symbol": "character.bubble",
+      "reference": "Acts 2:6",
+      "verse": "And when this sound rang out, a crowd came together in bewilderment, because each one heard them speaking his own language.",
+      "connection": "Each one heard them speaking his own language.",
+      "analysis": "Linguistics studies the thousands of human languages. At Babel, languages scatter people. At Pentecost, each person hears the good news in their own language. Almighty God doesn't erase diversity, He meets people within it. This is also why careful word study matters: meaning lives in specific words and languages.",
+      "practice": "Learn one word in another language, or explore the Hebrew or Greek behind a verse in this app's word studies.",
+      "limits": "Acts 2 describes a miracle, not a theory of language. Linguists explain language diversity through history and change over time."
+    },
+    {
+      "id": "education",
+      "group": "Human and social sciences",
+      "title": "Education",
+      "symbol": "graduationcap",
+      "reference": "Proverbs 1:7",
+      "verse": "The fear of the LORD is the beginning of knowledge, but fools despise wisdom and discipline.",
+      "connection": "The fear of the LORD is the beginning of knowledge.",
+      "analysis": "Education aims at knowledge and wisdom. Proverbs says reverence for Almighty God is where knowledge begins. That means humility: knowing we are not the measure of all things. Christians founded many of the first universities, seeing learning as a way to love Almighty God with the mind.",
+      "practice": "Learn something new this week with curiosity and humility, and thank Almighty God for it.",
+      "limits": "\"Fear\" here means reverent awe, not terror. The verse doesn't mean non-believers can't learn. It speaks to the right starting posture."
+    },
+    {
+      "id": "art",
+      "group": "Arts and creativity",
+      "title": "Art and design",
+      "symbol": "paintpalette",
+      "reference": "Exodus 31:3",
+      "verse": "And I have filled him with the Spirit of God, with skill, ability, and knowledge in all kinds of craftsmanship,",
+      "connection": "Skill and craftsmanship are gifts of the Spirit.",
+      "analysis": "The first person in Scripture described as filled with the Spirit of God is Bezalel, an artist and craftsman. Beauty matters to Almighty God. Art helps us notice, lament, and hope, and it can reach people that arguments don't.",
+      "practice": "Make something with your hands this week, and offer the work to Almighty God.",
+      "limits": "Bezalel's gifts were for building the tabernacle. The passage honors craft and beauty; it doesn't set rules for art."
+    },
+    {
+      "id": "music",
+      "group": "Arts and creativity",
+      "title": "Music",
+      "symbol": "music.note",
+      "reference": "Psalm 33:3",
+      "verse": "Sing to Him a new song; play skillfully with a shout of joy.",
+      "connection": "Play skillfully with a shout of joy.",
+      "analysis": "Music shapes mood and memory; research links singing and music with lower stress and stronger social bonds. The Psalms are a songbook, and they ask for both skill and joy. Johann Sebastian Bach signed many of his works \"S.D.G.\" — Soli Deo Gloria, glory to God alone.",
+      "practice": "Listen to or sing one song of praise today, and let it carry what you can't say.",
+      "limits": "Music's benefits are real but modest, and the psalm is a call to worship, not a health claim.",
+      "people": [
+        "Johann Sebastian Bach: signed many works \"Soli Deo Gloria.\""
+      ]
+    },
+    {
+      "id": "literature",
+      "group": "Arts and creativity",
+      "title": "Literature and writing",
+      "symbol": "text.book.closed",
+      "reference": "Ecclesiastes 12:10",
+      "verse": "The Teacher searched to find delightful sayings and to record accurate words of truth.",
+      "connection": "Delightful sayings and accurate words of truth.",
+      "analysis": "Scripture itself contains poetry, story, letters, proverbs, and lament. The Teacher of Ecclesiastes sought \"delightful sayings\" and \"accurate words of truth\": beauty and truth together. Writing, including journaling, helps people make sense of their lives. Research on expressive writing supports that.",
+      "practice": "Write a few honest sentences in your journal today, aiming for words that are both true and kind.",
+      "limits": "Ecclesiastes is wisdom literature with a searching, honest tone. It encourages care with words, not a particular style."
+    },
+    {
+      "id": "engineering",
+      "group": "Applied fields",
+      "title": "Engineering and building",
+      "symbol": "hammer",
+      "reference": "Luke 14:28",
+      "verse": "Which of you, wishing to build a tower, does not first sit down and count the cost to see if he has the resources to complete it?",
+      "connection": "Count the cost before you build.",
+      "analysis": "Jesus used an engineering example: no one builds a tower without first counting the cost. Engineering is careful planning under real limits. Jesus applied it to following Him: know what it costs, and commit wholeheartedly.",
+      "practice": "Before starting something big, write down what it will take, and ask Almighty God for wisdom.",
+      "limits": "Jesus' point is about discipleship. The planning principle is an illustration he chose, not engineering instruction."
+    },
+    {
+      "id": "agriculture",
+      "group": "Applied fields",
+      "title": "Agriculture and seasons",
+      "symbol": "sun.and.horizon",
+      "reference": "Genesis 8:22",
+      "verse": "As long as the earth endures, seedtime and harvest, cold and heat, summer and winter, day and night shall never cease.”",
+      "connection": "Seedtime and harvest shall never cease.",
+      "analysis": "Farming depends on reliable seasons. After the flood, Almighty God promises that seedtime and harvest will continue. Agriculture also teaches patience: growth takes time and happens mostly out of sight. Many of Jesus' parables come from farming for that reason.",
+      "practice": "If you're in a slow season, remember that growth is often hidden. Plant faithfully and wait.",
+      "limits": "This is a promise about the earth's rhythms, not a guarantee against every drought or crop failure."
+    },
+    {
+      "id": "business",
+      "group": "Applied fields",
+      "title": "Business and vocation",
+      "symbol": "briefcase",
+      "reference": "Colossians 3:23",
+      "verse": "Whatever you do, work at it with your whole being, as for the Lord and not for men,",
+      "connection": "Work with your whole being, as for Christ.",
+      "analysis": "Every honest job can be done as service to Christ. That gives ordinary work dignity, from cleaning to coding. It also guards against making work an idol: our worth comes from Christ, not from productivity.",
+      "practice": "Pick one task today and do it carefully, as if for Christ Himself.",
+      "limits": "Paul wrote this to people in very hard working conditions. It gives work meaning, and it doesn't excuse unjust treatment of workers."
+    }
+  ]
+}

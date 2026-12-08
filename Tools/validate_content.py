@@ -131,6 +131,15 @@ def main():
         if e.get("reference"):
             check_verse("etymology", e["id"], e["reference"], e.get("verse"))
 
+    fields = json.load(open(os.path.join(RES, "fields.json"), encoding="utf-8"))
+    for fld in fields["fields"]:
+        check_verse("field", fld["id"], fld["reference"], fld["verse"])
+    for m in fields["meditations"]:
+        check_verse("meditation", m["id"], m["reference"], m["verse"])
+        for ref in m["related"]:
+            if not expand(ref) or any(r not in verses for r in expand(ref)):
+                errors.append(f"meditation {m['id']}: unknown related verse {ref}")
+    print(f"checked {len(fields['fields'])} fields and {len(fields['meditations'])} meditations")
     print(f"checked {len(affirmations)} affirmations, {len(practices)} practices, "
           f"{len(etymologies)} etymologies, {len(citations)} citations")
     if errors:

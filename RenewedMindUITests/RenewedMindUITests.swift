@@ -402,6 +402,28 @@ final class RenewedMindUITests: XCTestCase {
         snap("30-Milestones")
     }
 
+    func testScriptureAndEveryField() {
+        launch()
+        tapTab("Library")
+        let link = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Scripture and every field")).firstMatch
+        reveal(link)
+        link.tap()
+        let meditation = element("fields.meditation.limit-of-one-over-x")
+        XCTAssertTrue(meditation.waitForExistence(timeout: 10))
+        snap("31-Fields-List")
+        meditation.tap()
+        XCTAssertTrue(element("meditation.formula").waitForExistence(timeout: 10))
+        snap("32-Meditation-Limit")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let physics = element("fields.physics")
+        reveal(physics)
+        physics.tap()
+        XCTAssertTrue(element("field.analysis").waitForExistence(timeout: 10))
+        let limits = element("field.limits")
+        reveal(limits)
+        snap("33-Field-Physics")
+    }
+
     func testWHO5ScoresAndSaves() {
         launch()
         tapTab("Insights")

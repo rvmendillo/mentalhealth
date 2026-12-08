@@ -63,6 +63,10 @@ struct LibraryView: View {
                     GuideListView()
                 }
                 .accessibilityIdentifier("library.guide")
+                exploreLink("Scripture and every field", "How Scripture connects with the sciences, humanities, and arts — honestly.", "globe") {
+                    FieldsListView()
+                }
+                .accessibilityIdentifier("library.fields")
                 exploreLink("Daily audio", "Affirmation sequences read aloud, with their verses.", "headphones") {
                     AudioPlaylistView()
                 }
