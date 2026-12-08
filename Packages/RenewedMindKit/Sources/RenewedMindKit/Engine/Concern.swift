@@ -111,7 +111,7 @@ public enum ConcernCatalog {
                 "I'm so sorry. Grief is a form of love, and it deserves room.",
                 "Loss is heavy. There's no right way or timeline to grieve.",
             ],
-            truth: "My grief is not a lack of faith. Christ wept too, and Almighty God holds my tears.",
+            truth: "My grief is not a lack of faith. Jesus wept too, and Almighty God holds my tears.",
             question: "What do you need right now: to remember, to rest, or to be with someone?",
             nextStep: "Give yourself permission to grieve today: write a short letter, look at a photo, or call someone who understands.",
             practiceID: "lament-writing",

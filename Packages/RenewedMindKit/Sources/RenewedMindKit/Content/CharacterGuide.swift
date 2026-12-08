@@ -45,7 +45,7 @@ public enum CharacterGuide {
             .init(title: "Conscientiousness", detail: "Cares about doing right and dislikes letting people down."),
         ],
         healthyHabits: [
-            .init(title: "Planned downtime", detail: "Build quiet margins into each day, the way Christ withdrew to solitary places to pray."),
+            .init(title: "Planned downtime", detail: "Build quiet margins into each day, the way Jesus withdrew to solitary places to pray."),
             .init(title: "Gentle boundaries", detail: "Say no kindly. Limit noise, news, and screens when you're full."),
             .init(title: "Protect sleep", detail: "A regular schedule and a wind-down routine matter even more for sensitive nervous systems."),
             .init(title: "Slow breathing", detail: "Breath prayer and long exhales calm an overstimulated body."),
@@ -65,7 +65,7 @@ public enum CharacterGuide {
             "Calling yourself “too much” or “too sensitive” — sensitivity is a gift to steward",
             "Burnout from saying yes to everything",
         ],
-        inChrist: "Christ noticed the woman who touched His cloak, wept at His friend's tomb, and withdrew to rest and pray. Sensitivity is not weakness; it can be a way Almighty God made you to notice and love. Your strength doesn't come from becoming less sensitive, but from Christ, who carries what you cannot.",
+        inChrist: "Jesus noticed the woman who touched His cloak, wept at His friend's tomb, and withdrew to rest and pray. Sensitivity is not weakness; it can be a way Almighty God made you to notice and love. Your strength doesn't come from becoming less sensitive, but from Christ, who carries what you cannot.",
         affirmationIDs: ["rest-matthew-11-28", "rest-psalm-46-10", "identity-psalm-139-14", "peace-philippians-4-7", "comfort-2corinthians-1-3-4", "rest-psalm-55-22"],
         citations: ["aron1997", "greven2019", "pluess2015"])
 
