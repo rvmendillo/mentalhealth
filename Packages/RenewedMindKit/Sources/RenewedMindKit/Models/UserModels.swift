@@ -138,13 +138,25 @@ public struct JournalEntry: Codable, Hashable, Sendable, Identifiable {
     public var practiceID: String
     /// One response per prompt.
     public var responses: [String]
+    /// Mood when writing (1–5), for free journal entries.
+    public var mood: Int?
+    /// The prompt answered, for free journal entries.
+    public var prompt: String?
 
-    public init(id: UUID = UUID(), date: Date = Date(), practiceID: String, responses: [String]) {
+    /// Practice id used for free-form journal entries (not tied to a practice).
+    public static let freeJournalID = "journal"
+
+    public init(id: UUID = UUID(), date: Date = Date(), practiceID: String, responses: [String],
+                mood: Int? = nil, prompt: String? = nil) {
         self.id = id
         self.date = date
         self.practiceID = practiceID
         self.responses = responses
+        self.mood = mood.map { min(max($0, 1), 5) }
+        self.prompt = prompt
     }
+
+    public var isFreeJournal: Bool { practiceID == Self.freeJournalID }
 
     public var isEmpty: Bool {
         responses.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
@@ -285,11 +297,13 @@ public struct AppData: Codable, Equatable, Sendable {
     public var wellbeing: [WHO5Result]
     public var favorites: [String]
     public var practiceStats: [String: PracticeStats]
+    /// The conversation with the companion.
+    public var chat: [ChatMessage]
 
     public init(schemaVersion: Int = AppData.currentSchemaVersion, profile: Profile = Profile(),
                 settings: UserSettings = UserSettings(), checkIns: [CheckIn] = [], reframes: [ReframeEntry] = [],
                 journal: [JournalEntry] = [], sessions: [PracticeSession] = [], wellbeing: [WHO5Result] = [],
-                favorites: [String] = [], practiceStats: [String: PracticeStats] = [:]) {
+                favorites: [String] = [], practiceStats: [String: PracticeStats] = [:], chat: [ChatMessage] = []) {
         self.schemaVersion = schemaVersion
         self.profile = profile
         self.settings = settings
@@ -300,10 +314,12 @@ public struct AppData: Codable, Equatable, Sendable {
         self.wellbeing = wellbeing
         self.favorites = favorites
         self.practiceStats = practiceStats
+        self.chat = chat
     }
 
     private enum CodingKeys: String, CodingKey {
         case schemaVersion, profile, settings, checkIns, reframes, journal, sessions, wellbeing, favorites, practiceStats
+        case chat
     }
 
     /// Tolerant decoding: missing keys fall back to defaults so older files keep working.
@@ -319,6 +335,7 @@ public struct AppData: Codable, Equatable, Sendable {
         self.wellbeing = try c.decodeIfPresent([WHO5Result].self, forKey: .wellbeing) ?? []
         self.favorites = try c.decodeIfPresent([String].self, forKey: .favorites) ?? []
         self.practiceStats = try c.decodeIfPresent([String: PracticeStats].self, forKey: .practiceStats) ?? [:]
+        self.chat = try c.decodeIfPresent([ChatMessage].self, forKey: .chat) ?? []
     }
 
     // MARK: Mutations used by the app
@@ -370,5 +387,6 @@ public struct AppData: Codable, Equatable, Sendable {
     /// Dates on which the person did anything meaningful in the app.
     public var activityDates: [Date] {
         checkIns.map(\.date) + reframes.map(\.date) + journal.map(\.date) + sessions.map(\.date) + wellbeing.map(\.date)
+            + chat.filter { $0.role == .user }.map(\.date)
     }
 }

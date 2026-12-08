@@ -25,6 +25,8 @@ targets:
     dependencies:
       - package: RenewedMindKit
         product: RenewedMindKit
+      - target: RenewedMindWidget
+        embed: true
     info:
       path: RenewedMind/Info.plist
       properties:
@@ -59,6 +61,32 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         ENABLE_PREVIEWS: YES
         OTHER_LDFLAGS: ["$(inherited)", "-weak_framework", "FoundationModels"]
+  RenewedMindWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: RenewedMindWidget
+    dependencies:
+      - package: RenewedMindKit
+        product: RenewedMindKit
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    info:
+      path: RenewedMindWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Renewed Mind
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.renewedmind.app.widget
+        PRODUCT_NAME: RenewedMindWidget
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
   RenewedMindUITests:
     type: bundle.ui-testing
     platform: iOS

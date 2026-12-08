@@ -10,6 +10,19 @@ enum AIRouter {
         let label: String
     }
 
+    /// Chooses the chat companion's AI the same way, or nil for the offline companion.
+    static func companion(mode: AIMode, model: ClaudeModel, apiKey: String?) -> CompanionResponder? {
+        let key = (apiKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        switch mode {
+        case .offline: return nil
+        case .claude: return key.isEmpty ? nil : ClaudeCompanion(client: ClaudeClient(apiKey: key), model: model)
+        case .onDevice: return OnDeviceAI.makeCompanion()
+        case .automatic:
+            if !key.isEmpty { return ClaudeCompanion(client: ClaudeClient(apiKey: key), model: model) }
+            return OnDeviceAI.makeCompanion()
+        }
+    }
+
     static func choose(mode: AIMode, model: ClaudeModel, apiKey: String?) -> Choice {
         let hasKey = !(apiKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         func claude() -> AIReframer { ClaudeReframer(client: ClaudeClient(apiKey: apiKey ?? ""), model: model) }

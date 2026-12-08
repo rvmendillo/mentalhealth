@@ -119,6 +119,12 @@ jobs:
           echo "--- FoundationModels must be weak-linked so iOS 17/18 can launch"
           otool -l "$APP/RenewedMind" | grep -B2 -A3 "FoundationModels" | tee build/weaklink.txt
           grep -q "LC_LOAD_WEAK_DYLIB" build/weaklink.txt
+          echo "--- widget extension"
+          APPEX="$APP/PlugIns/RenewedMindWidget.appex"
+          test -d "$APPEX"
+          plutil -p "$APPEX/Info.plist" | grep -E "CFBundleIdentifier|NSExtensionPointIdentifier"
+          find "$APPEX" -maxdepth 2 -name "*.json" | head
+          find "$APPEX" "$APP" -maxdepth 2 -name "*RenewedMindKit*.bundle"
           unzip -l build/RenewedMind-unsigned.ipa | tail -3
 
       - name: Upload IPA

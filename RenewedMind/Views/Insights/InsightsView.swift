@@ -15,6 +15,7 @@ struct InsightsView: View {
                     energyCard
                     flourishCard
                     wellbeingCard
+                    milestonesCard
                     helpsCard
                     historyCard
                 }
@@ -25,6 +26,34 @@ struct InsightsView: View {
             .sheet(isPresented: $showingWHO5) {
                 WHO5View().environmentObject(model)
             }
+        }
+    }
+
+    private var milestonesCard: some View {
+        let earned = model.badgeProgress.filter(\.isEarned)
+        return Card {
+            SectionLabel(title: "Milestones", systemImage: "rosette", color: Palette.gold)
+            HStack(spacing: 10) {
+                ForEach(earned.suffix(5)) { item in
+                    Image(systemName: item.badge.symbol)
+                        .font(.title3)
+                        .foregroundStyle(Palette.gold)
+                        .frame(width: 40, height: 40)
+                        .background(Palette.gold.opacity(0.12), in: Circle())
+                        .accessibilityLabel(item.badge.title)
+                }
+                if earned.isEmpty {
+                    Text("Check in, renew a thought, or try a practice to earn your first badge.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            NavigationLink {
+                MilestonesView()
+            } label: {
+                Label("See all \(Badge.allCases.count) badges", systemImage: "chevron.right")
+            }
+            .accessibilityIdentifier("insights.milestones")
         }
     }
 

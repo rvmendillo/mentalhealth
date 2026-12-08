@@ -18,6 +18,8 @@ struct TodayView: View {
                     EnergyCard()
                     audioCard
                     renewCard
+                    companionCard
+                    journalCard
                     recommendationsCard
                     progressCard
                 }
@@ -153,6 +155,38 @@ struct TodayView: View {
         }
     }
 
+    private var companionCard: some View {
+        Card {
+            SectionLabel(title: "Talk it through", systemImage: "bubble.left.and.bubble.right", color: Palette.teal)
+            Text("Have a conversation with a caring companion who listens and points you to Christ.")
+                .font(.subheadline)
+            NavigationLink {
+                CompanionView()
+            } label: {
+                Label("Open companion", systemImage: "bubble.left.fill")
+            }
+            .buttonStyle(SecondaryButtonStyle())
+            .accessibilityIdentifier("today.companion")
+        }
+    }
+
+    private var journalCard: some View {
+        let prompt = JournalPrompts.suggested(forMood: model.todaysCheckIn?.mood)
+        return Card {
+            SectionLabel(title: "Journal", systemImage: "book", color: Palette.gold)
+            Text(prompt.text)
+                .font(.system(.headline, design: .serif))
+                .fixedSize(horizontal: false, vertical: true)
+            NavigationLink {
+                JournalView()
+            } label: {
+                Label("Open journal", systemImage: "square.and.pencil")
+            }
+            .buttonStyle(SecondaryButtonStyle())
+            .accessibilityIdentifier("today.journal")
+        }
+    }
+
     private var renewCard: some View {
         Card {
             SectionLabel(title: "Renew a thought", systemImage: "arrow.triangle.2.circlepath", color: Palette.teal)
@@ -190,6 +224,13 @@ struct TodayView: View {
                 statistic(value: "\(flourish.overall)", label: "flourish score")
                 statistic(value: "\(model.data.reframes.count)", label: "thoughts renewed")
             }
+            NavigationLink {
+                MilestonesView()
+            } label: {
+                Label("Milestones · \(model.badgeProgress.filter(\.isEarned).count) of \(Badge.allCases.count)", systemImage: "rosette")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .accessibilityIdentifier("today.milestones")
             if let focus = flourish.focusDimension {
                 Text("A gentle focus this week: \(focus.title.lowercased()).")
                     .font(.footnote)

@@ -9,6 +9,9 @@ final class AppModel: ObservableObject {
     @Published var alertMessage: String?
     @Published private(set) var hasClaudeKey: Bool
     @Published var selectedTab: AppTab = .today
+    /// A newly earned badge, shown briefly as a celebration banner.
+    @Published var celebratedBadge: Badge?
+    @Published private(set) var isCompanionTyping = false
 
     let library: ContentLibrary
     let isUITesting: Bool
@@ -36,8 +39,12 @@ final class AppModel: ObservableObject {
     // MARK: Persistence
 
     func update(_ mutate: (inout AppData) -> Void) {
+        let before = data
         mutate(&data)
         persist()
+        if let badge = Achievements.newlyEarned(before: before, after: data).first {
+            celebratedBadge = badge
+        }
     }
 
     private func persist() {
@@ -119,6 +126,49 @@ final class AppModel: ObservableObject {
     }
 
     var needsGentleCheckIn: Bool { MoodAnalytics.sustainedLowMood(data.checkIns) }
+
+    // MARK: Companion chat
+
+    var chatMessages: [ChatMessage] { data.chat }
+
+    func sendChat(_ text: String) async {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !isCompanionTyping else { return }
+        update { $0.chat.append(ChatMessage(role: .user, text: String(trimmed.prefix(4_000)))) }
+        isCompanionTyping = true
+        defer { isCompanionTyping = false }
+        let responder = AIRouter.companion(mode: data.settings.aiMode, model: data.settings.claudeModel,
+                                           apiKey: isUITesting ? nil : keychain.load())
+        let reply = await CompanionCoordinator(library: library).reply(history: data.chat, ai: responder)
+        update { $0.chat.append(reply) }
+        Haptics.tap()
+    }
+
+    func clearChat() {
+        update { $0.chat.removeAll() }
+    }
+
+    // MARK: Journal
+
+    var freeJournalEntries: [JournalEntry] {
+        data.journal.filter(\.isFreeJournal).sorted { $0.date > $1.date }
+    }
+
+    func saveFreeJournal(text: String, mood: Int?, prompt: String?) {
+        let body = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !body.isEmpty else { return }
+        update { $0.journal.append(JournalEntry(practiceID: JournalEntry.freeJournalID, responses: [body], mood: mood, prompt: prompt)) }
+        Haptics.success()
+    }
+
+    func deleteJournalEntries(ids: Set<UUID>) {
+        update { $0.journal.removeAll { ids.contains($0.id) } }
+    }
+
+    // MARK: Milestones
+
+    var badgeProgress: [BadgeProgress] { Achievements.progress(data: data) }
+    var longestStreak: Int { Achievements.longestStreak(activityDates: data.activityDates) }
 
     // MARK: Reframing
 

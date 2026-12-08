@@ -109,6 +109,14 @@ struct RenewView: View {
             .background(AppBackground())
             .navigationTitle("Renew")
             .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        CompanionView()
+                    } label: {
+                        Label("Companion", systemImage: "bubble.left.and.bubble.right")
+                    }
+                    .accessibilityIdentifier("renew.companion")
+                }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     Button("Done") { editorFocused = false }

@@ -92,5 +92,17 @@ struct MainTabView: View {
                 .tabItem { Label("Insights", systemImage: "chart.xyaxis.line") }
                 .tag(AppTab.insights)
         }
+        .overlay(alignment: .top) {
+            if let badge = model.celebratedBadge {
+                BadgeBanner(badge: badge)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .allowsHitTesting(false)
+                    .task(id: badge) {
+                        try? await Task.sleep(nanoseconds: 3_500_000_000)
+                        withAnimation { model.celebratedBadge = nil }
+                    }
+            }
+        }
+        .animation(.easeInOut, value: model.celebratedBadge)
     }
 }

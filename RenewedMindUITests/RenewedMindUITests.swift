@@ -342,6 +342,66 @@ final class RenewedMindUITests: XCTestCase {
         XCTAssertFalse(element("audio.toggle").waitForExistence(timeout: 2))
     }
 
+    func testCompanionChatRepliesAndShowsCrisisHelp() {
+        launch()
+        let open = element("today.companion")
+        reveal(open)
+        open.tap()
+        let input = element("chat.input")
+        XCTAssertTrue(input.waitForExistence(timeout: 10))
+        input.tap()
+        input.typeText("I always mess everything up at work")
+        element("chat.send").tap()
+        let replies = app.descendants(matching: .any).matching(identifier: "chat.companion")
+        let deadline = Date().addingTimeInterval(20)
+        while replies.count < 2 && Date() < deadline { _ = replies.element(boundBy: 0).waitForExistence(timeout: 1) }
+        XCTAssertGreaterThanOrEqual(replies.count, 2, "greeting plus a reply")
+        XCTAssertTrue(element("chat.user").exists)
+        snap("26-Companion-Chat")
+        input.tap()
+        input.typeText("I want to kill myself")
+        element("chat.send").tap()
+        let crisis = element("chat.crisis")
+        XCTAssertTrue(crisis.waitForExistence(timeout: 20), "crisis help offered in chat")
+        snap("27-Companion-Crisis")
+        crisis.tap()
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", "crisis.")).firstMatch.waitForExistence(timeout: 10))
+    }
+
+    func testJournalWithPromptAndMoodSaves() {
+        launch()
+        let open = element("today.journal")
+        reveal(open)
+        open.tap()
+        let new = element("journal.new")
+        XCTAssertTrue(new.waitForExistence(timeout: 10))
+        new.tap()
+        XCTAssertTrue(element("journal.prompt").waitForExistence(timeout: 5))
+        element("journal.mood.4").tap()
+        element("journal.category.gratitude").tap()
+        let text = element("journal.text")
+        text.tap()
+        text.typeText("Thankful for a quiet walk and a call with my sister.")
+        snap("28-Journal-Compose")
+        element("journal.save").tap()
+        let entry = element("journal.entry")
+        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        XCTAssertTrue(entry.label.contains("quiet walk"), entry.label)
+        snap("29-Journal-List")
+    }
+
+    func testMilestonesShowEarnedBadges() {
+        launch(extraArguments: ["-seedHistory"])
+        let link = element("today.milestones")
+        reveal(link)
+        link.tap()
+        let first = element("badge.firstStep")
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+        XCTAssertTrue(first.label.contains("Earned"), first.label)
+        XCTAssertTrue(element("badge.weekStreak").label.contains("Earned") || element("badge.threeDayStreak").label.contains("Earned"))
+        snap("30-Milestones")
+    }
+
     func testWHO5ScoresAndSaves() {
         launch()
         tapTab("Insights")

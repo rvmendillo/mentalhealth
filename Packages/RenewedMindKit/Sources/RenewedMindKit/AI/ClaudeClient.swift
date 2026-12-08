@@ -159,15 +159,20 @@ public struct ClaudeClient: Sendable {
     /// Builds the JSON body for a structured-output request.
     public static func makeBody(model: ClaudeModel, system: String, user: String, schema: [String: Any],
                                 useFallbacks: Bool = true) -> [String: Any] {
+        makeBody(model: model, system: system, messages: [["role": "user", "content": user]], schema: schema,
+                 useFallbacks: useFallbacks)
+    }
+
+    /// Builds the body for a multi-turn conversation. `messages` alternate user/assistant and end with user.
+    public static func makeBody(model: ClaudeModel, system: String, messages: [[String: String]], schema: [String: Any],
+                                useFallbacks: Bool = true) -> [String: Any] {
         var body: [String: Any] = [
             "model": model.rawValue,
             "max_tokens": maxTokens,
             "system": [
                 ["type": "text", "text": system, "cache_control": ["type": "ephemeral"]] as [String: Any],
             ],
-            "messages": [
-                ["role": "user", "content": user],
-            ],
+            "messages": messages,
             "output_config": [
                 "effort": model.effort,
                 "format": ["type": "json_schema", "schema": schema] as [String: Any],
@@ -181,6 +186,12 @@ public struct ClaudeClient: Sendable {
 
     public func makeRequest(model: ClaudeModel, system: String, user: String, schema: [String: Any],
                             useFallbacks: Bool = true) throws -> URLRequest {
+        try makeRequest(model: model, system: system, messages: [["role": "user", "content": user]], schema: schema,
+                        useFallbacks: useFallbacks)
+    }
+
+    public func makeRequest(model: ClaudeModel, system: String, messages: [[String: String]], schema: [String: Any],
+                            useFallbacks: Bool = true) throws -> URLRequest {
         guard !apiKey.isEmpty else { throw ClaudeError.missingAPIKey }
         var request = URLRequest(url: Self.endpoint)
         request.httpMethod = "POST"
@@ -191,7 +202,7 @@ public struct ClaudeClient: Sendable {
         if useFallbacks && model.usesServerFallbacks {
             request.setValue(Self.fallbackBeta, forHTTPHeaderField: "anthropic-beta")
         }
-        let body = Self.makeBody(model: model, system: system, user: user, schema: schema, useFallbacks: useFallbacks)
+        let body = Self.makeBody(model: model, system: system, messages: messages, schema: schema, useFallbacks: useFallbacks)
         request.httpBody = try JSONSerialization.data(withJSONObject: body, options: [.sortedKeys])
         return request
     }
@@ -257,10 +268,16 @@ public struct ClaudeClient: Sendable {
     /// Sends a structured-output request, retrying transient failures with backoff.
     /// If the account rejects the server-side fallback beta, the request is retried once without it.
     public func send(model: ClaudeModel, system: String, user: String, schema: [String: Any]) async throws -> ClaudeReply {
+        try await send(model: model, system: system, messages: [["role": "user", "content": user]], schema: schema)
+    }
+
+    /// Multi-turn variant of `send`, used by the chat companion.
+    public func send(model: ClaudeModel, system: String, messages: [[String: String]],
+                     schema: [String: Any]) async throws -> ClaudeReply {
         do {
-            return try await send(model: model, system: system, user: user, schema: schema, useFallbacks: true)
+            return try await send(model: model, system: system, messages: messages, schema: schema, useFallbacks: true)
         } catch ClaudeError.badRequest(let message) where model.usesServerFallbacks && Self.mentionsFallbackBeta(message) {
-            return try await send(model: model, system: system, user: user, schema: schema, useFallbacks: false)
+            return try await send(model: model, system: system, messages: messages, schema: schema, useFallbacks: false)
         }
     }
 
@@ -269,9 +286,10 @@ public struct ClaudeClient: Sendable {
         return lower.contains("anthropic-beta") || lower.contains("fallback")
     }
 
-    private func send(model: ClaudeModel, system: String, user: String, schema: [String: Any],
+    private func send(model: ClaudeModel, system: String, messages: [[String: String]], schema: [String: Any],
                       useFallbacks: Bool) async throws -> ClaudeReply {
-        let request = try makeRequest(model: model, system: system, user: user, schema: schema, useFallbacks: useFallbacks)
+        let request = try makeRequest(model: model, system: system, messages: messages, schema: schema,
+                                      useFallbacks: useFallbacks)
         var attempt = 0
         while true {
             do {
