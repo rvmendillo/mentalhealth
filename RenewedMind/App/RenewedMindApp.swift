@@ -5,6 +5,7 @@ import RenewedMindKit
 @main
 struct RenewedMindApp: App {
     @StateObject private var model: AppModel
+    @StateObject private var speaker = AffirmationSpeaker()
 
     init() {
         let arguments = ProcessInfo.processInfo.arguments
@@ -27,6 +28,7 @@ struct RenewedMindApp: App {
             if arguments.contains("-skipOnboarding") && !model.data.profile.hasCompletedOnboarding {
                 model.completeOnboarding(name: "Grace")
             }
+            if arguments.contains("-seedHistory") { model.seedSampleHistory() }
             model.setAIMode(arguments.contains("-onDeviceAI") ? .onDevice : .offline)
         }
         _model = StateObject(wrappedValue: model)
@@ -36,6 +38,7 @@ struct RenewedMindApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(model)
+                .environmentObject(speaker)
                 .tint(Palette.teal)
         }
     }

@@ -11,6 +11,8 @@ struct InsightsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     moodCard
+                    stabilityCard
+                    energyCard
                     flourishCard
                     wellbeingCard
                     helpsCard
@@ -22,6 +24,57 @@ struct InsightsView: View {
             .navigationTitle("Insights")
             .sheet(isPresented: $showingWHO5) {
                 WHO5View().environmentObject(model)
+            }
+        }
+    }
+
+    private var stabilityCard: some View {
+        Card {
+            SectionLabel(title: "Mood stability · 14 days", systemImage: "metronome")
+            if let stability = model.moodStability {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("\(stability.score)")
+                        .font(.largeTitle.weight(.bold))
+                        .foregroundStyle(stability.level == .volatile ? Palette.rose : Palette.teal)
+                        .accessibilityIdentifier("insights.stabilityScore")
+                    Text(stability.level.title).font(.headline)
+                }
+                Text(stability.level.guidance)
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Based on day-to-day mood changes (MSSD) across \(stability.days) days. This describes a pattern; it is not a diagnosis.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                Text("Check in on at least \(MoodStability.minimumDays) different days to see how steady your mood has been.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("insights.stabilityEmpty")
+            }
+        }
+    }
+
+    private var energyCard: some View {
+        let history = model.energyHistory
+        return Card {
+            SectionLabel(title: "Energy · 14 days", systemImage: "battery.75percent")
+            if history.isEmpty {
+                Text("Log sleep, energy, and stress in your check-ins to see your energy over time.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else {
+                Chart(history, id: \.day) { reading in
+                    BarMark(x: .value("Day", reading.day, unit: .day), y: .value("Energy", reading.score))
+                        .foregroundStyle(reading.score >= 40 ? Palette.teal : Palette.rose)
+                        .cornerRadius(4)
+                }
+                .chartYScale(domain: 0...100)
+                .frame(height: 140)
+                .accessibilityLabel("Energy chart")
+                .accessibilityIdentifier("insights.energyChart")
+                Text("An estimate from sleep, energy, stress, mood, and restoring practices. Inspired by wearable \"body battery\" scores, but calculated from what you log, not from heart-rate data.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
     }

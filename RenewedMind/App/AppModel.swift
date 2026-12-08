@@ -85,9 +85,37 @@ final class AppModel: ObservableObject {
         data.checkIns.filter { Calendar.current.isDateInToday($0.date) }.max { $0.date < $1.date }
     }
 
-    func addCheckIn(mood: Int, factors: [CheckInFactor], note: String) {
-        update { $0.checkIns.append(CheckIn(mood: mood, factors: factors, note: note.trimmingCharacters(in: .whitespacesAndNewlines))) }
+    func addCheckIn(mood: Int, factors: [CheckInFactor], note: String,
+                    energy: Int? = nil, sleepHours: Double? = nil, stress: Int? = nil) {
+        update {
+            $0.checkIns.append(CheckIn(mood: mood, factors: factors,
+                                       note: note.trimmingCharacters(in: .whitespacesAndNewlines),
+                                       energy: energy, sleepHours: sleepHours, stress: stress))
+        }
         Haptics.success()
+    }
+
+    /// Today's energy estimate, or nil before any check-in today.
+    var todaysEnergy: EnergyReading? {
+        guard todaysCheckIn != nil else { return nil }
+        return EnergyModel.reading(for: Date(), data: data, library: library)
+    }
+
+    var energyHistory: [EnergyReading] { EnergyModel.history(days: 14, data: data, library: library) }
+
+    var moodStability: MoodStability? { MoodStability.compute(data.checkIns) }
+
+    /// UI-testing only: a week of earlier check-ins so trends, stability and energy have data.
+    func seedSampleHistory() {
+        guard isUITesting else { return }
+        let moods = [3, 4, 3, 4, 2, 4, 3]
+        update { data in
+            for (offset, mood) in moods.enumerated() {
+                let date = Calendar.current.date(byAdding: .day, value: -(offset + 1), to: Date()) ?? Date()
+                data.checkIns.append(CheckIn(date: date, mood: mood, energy: 3 + offset % 2,
+                                             sleepHours: 6.5 + Double(offset % 3) * 0.5, stress: 2 + offset % 3))
+            }
+        }
     }
 
     var needsGentleCheckIn: Bool { MoodAnalytics.sustainedLowMood(data.checkIns) }

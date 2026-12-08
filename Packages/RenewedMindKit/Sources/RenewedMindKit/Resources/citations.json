@@ -439,5 +439,86 @@
     "source": "Foundations and Trends in Machine Learning, 11(1), 1–96",
     "doi": "10.1561/2200000070",
     "short": "Russo et al., 2018"
+  },
+  {
+    "id": "aron1997",
+    "authors": "Aron, E. N., & Aron, A.",
+    "year": 1997,
+    "title": "Sensory-processing sensitivity and its relation to introversion and emotionality",
+    "source": "Journal of Personality and Social Psychology, 73(2), 345–368",
+    "doi": "10.1037/0022-3514.73.2.345",
+    "short": "Aron & Aron, 1997"
+  },
+  {
+    "id": "greven2019",
+    "authors": "Greven, C. U., Lionetti, F., Booth, C., et al.",
+    "year": 2019,
+    "title": "Sensory processing sensitivity in the context of environmental sensitivity: A critical review and development of research agenda",
+    "source": "Neuroscience & Biobehavioral Reviews, 98, 287–305",
+    "doi": "10.1016/j.neubiorev.2019.01.009",
+    "short": "Greven et al., 2019"
+  },
+  {
+    "id": "pluess2015",
+    "authors": "Pluess, M.",
+    "year": 2015,
+    "title": "Individual differences in environmental sensitivity",
+    "source": "Child Development Perspectives, 9(3), 138–143",
+    "doi": "10.1111/cdep.12120",
+    "short": "Pluess, 2015"
+  },
+  {
+    "id": "park2004",
+    "authors": "Park, N., Peterson, C., & Seligman, M. E. P.",
+    "year": 2004,
+    "title": "Strengths of character and well-being",
+    "source": "Journal of Social and Clinical Psychology, 23(5), 603–619",
+    "doi": "10.1521/jscp.23.5.603.50748",
+    "short": "Park et al., 2004"
+  },
+  {
+    "id": "peterson2004",
+    "authors": "Peterson, C., & Seligman, M. E. P.",
+    "year": 2004,
+    "title": "Character strengths and virtues: A handbook and classification",
+    "source": "Oxford University Press",
+    "doi": null,
+    "short": "Peterson & Seligman, 2004"
+  },
+  {
+    "id": "hatfield1993",
+    "authors": "Hatfield, E., Cacioppo, J. T., & Rapson, R. L.",
+    "year": 1993,
+    "title": "Emotional contagion",
+    "source": "Current Directions in Psychological Science, 2(3), 96–100",
+    "doi": "10.1111/1467-8721.ep10770953",
+    "short": "Hatfield et al., 1993"
+  },
+  {
+    "id": "fowler2008",
+    "authors": "Fowler, J. H., & Christakis, N. A.",
+    "year": 2008,
+    "title": "Dynamic spread of happiness in a large social network: Longitudinal analysis over 20 years in the Framingham Heart Study",
+    "source": "BMJ, 337, a2338",
+    "doi": "10.1136/bmj.a2338",
+    "short": "Fowler & Christakis, 2008"
+  },
+  {
+    "id": "jahng2008",
+    "authors": "Jahng, S., Wood, P. K., & Trull, T. J.",
+    "year": 2008,
+    "title": "Analysis of affective instability in ecological momentary assessment: Indices using successive difference and group comparison via multilevel modeling",
+    "source": "Psychological Methods, 13(4), 354–375",
+    "doi": "10.1037/a0014173",
+    "short": "Jahng et al., 2008"
+  },
+  {
+    "id": "beauchaine2015",
+    "authors": "Beauchaine, T. P., & Thayer, J. F.",
+    "year": 2015,
+    "title": "Heart rate variability as a transdiagnostic biomarker of psychopathology",
+    "source": "International Journal of Psychophysiology, 98(2), 338–350",
+    "doi": "10.1016/j.ijpsycho.2015.08.004",
+    "short": "Beauchaine & Thayer, 2015"
   }
 ]

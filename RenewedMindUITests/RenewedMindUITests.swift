@@ -273,6 +273,75 @@ final class RenewedMindUITests: XCTestCase {
         snap("16-Etymology")
     }
 
+    func testCheckInWithEnergySleepStressShowsEnergy() {
+        launch()
+        let mood = element("today.mood.4")
+        reveal(mood)
+        mood.tap()
+        let energy = element("checkin.energy.4")
+        XCTAssertTrue(energy.waitForExistence(timeout: 5))
+        energy.tap()
+        element("checkin.stress.2").tap()
+        let sleepToggle = element("checkin.sleepToggle")
+        reveal(sleepToggle)
+        sleepToggle.switches.firstMatch.exists ? sleepToggle.switches.firstMatch.tap() : sleepToggle.tap()
+        XCTAssertTrue(element("checkin.sleep").waitForExistence(timeout: 5))
+        snap("20-CheckIn-Energy")
+        element("checkin.save").tap()
+        let score = element("energy.score")
+        reveal(score)
+        XCTAssertTrue(score.label.contains("out of 100"), score.label)
+        snap("21-Energy-Today")
+    }
+
+    func testInsightsShowMoodStabilityAndEnergy() {
+        launch(extraArguments: ["-seedHistory"])
+        tapTab("Insights")
+        let stability = element("insights.stabilityScore")
+        XCTAssertTrue(stability.waitForExistence(timeout: 10))
+        XCTAssertFalse(element("insights.stabilityEmpty").exists)
+        let chart = element("insights.energyChart")
+        reveal(chart)
+        snap("22-Insights-Stability-Energy")
+    }
+
+    func testCharacterGuideSections() {
+        launch()
+        tapTab("Library")
+        let link = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Who God made you to be")).firstMatch
+        reveal(link)
+        link.tap()
+        let hsp = element("guide.highly-sensitive")
+        XCTAssertTrue(hsp.waitForExistence(timeout: 10))
+        snap("23-Guide-List")
+        hsp.tap()
+        XCTAssertTrue(element("guide.overview").waitForExistence(timeout: 10))
+        let inChrist = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "In Christ")).firstMatch
+        reveal(inChrist)
+        snap("24-Guide-Detail")
+    }
+
+    func testDailyAudioPlaysAndPauses() {
+        launch()
+        let listen = element("today.audio")
+        reveal(listen)
+        listen.tap()
+        let morning = element("audio.playlist.morning")
+        XCTAssertTrue(morning.waitForExistence(timeout: 10))
+        morning.tap()
+        let toggle = element("audio.toggle")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        let current = element("audio.current")
+        XCTAssertTrue(current.waitForExistence(timeout: 5))
+        XCTAssertFalse(current.label.isEmpty)
+        snap("25-Audio-Playing")
+        element("audio.next").tap()
+        toggle.tap()
+        XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 5), "Paused state shows Play")
+        element("audio.stop").tap()
+        XCTAssertFalse(element("audio.toggle").waitForExistence(timeout: 2))
+    }
+
     func testWHO5ScoresAndSaves() {
         launch()
         tapTab("Insights")

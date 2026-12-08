@@ -15,6 +15,8 @@ struct TodayView: View {
                     AffirmationCard(affirmation: model.dailyAffirmation)
                     if model.needsGentleCheckIn { gentleCareCard }
                     checkInCard
+                    EnergyCard()
+                    audioCard
                     renewCard
                     recommendationsCard
                     progressCard
@@ -133,6 +135,21 @@ struct TodayView: View {
                     }
                 }
             }
+        }
+    }
+
+    private var audioCard: some View {
+        Card {
+            SectionLabel(title: "Daily audio", systemImage: "headphones", color: Palette.gold)
+            Text("Listen to a sequence of Christ-centered affirmations, each followed by its verse.")
+                .font(.subheadline)
+            NavigationLink {
+                AudioPlaylistView()
+            } label: {
+                Label("Listen now", systemImage: "play.fill")
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .accessibilityIdentifier("today.audio")
         }
     }
 

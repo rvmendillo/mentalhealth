@@ -59,6 +59,14 @@ struct LibraryView: View {
             }
             SectionLabel(title: "Explore", systemImage: "safari")
             VStack(spacing: 10) {
+                exploreLink("Who God made you to be", "Highly sensitive, high-character, and radiant people: traits, habits, lifestyle.", "person.2.wave.2") {
+                    GuideListView()
+                }
+                .accessibilityIdentifier("library.guide")
+                exploreLink("Daily audio", "Affirmation sequences read aloud, with their verses.", "headphones") {
+                    AudioPlaylistView()
+                }
+                .accessibilityIdentifier("library.audio")
                 exploreLink("Healthy etymology", "The stories behind words like health, comfort, and peace.", "character.book.closed") {
                     EtymologyListView()
                 }

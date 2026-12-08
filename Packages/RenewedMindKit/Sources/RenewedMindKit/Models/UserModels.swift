@@ -71,13 +71,23 @@ public struct CheckIn: Codable, Hashable, Sendable, Identifiable {
     public var mood: Int
     public var factors: [CheckInFactor]
     public var note: String
+    /// Self-rated energy, 1 (drained) … 5 (full of energy). Optional.
+    public var energy: Int?
+    /// Hours slept last night. Optional.
+    public var sleepHours: Double?
+    /// Self-rated stress, 1 (calm) … 5 (very stressed). Optional.
+    public var stress: Int?
 
-    public init(id: UUID = UUID(), date: Date = Date(), mood: Int, factors: [CheckInFactor] = [], note: String = "") {
+    public init(id: UUID = UUID(), date: Date = Date(), mood: Int, factors: [CheckInFactor] = [], note: String = "",
+                energy: Int? = nil, sleepHours: Double? = nil, stress: Int? = nil) {
         self.id = id
         self.date = date
         self.mood = min(max(mood, 1), 5)
         self.factors = factors
         self.note = note
+        self.energy = energy.map { min(max($0, 1), 5) }
+        self.sleepHours = sleepHours.map { min(max($0, 0), 16) }
+        self.stress = stress.map { min(max($0, 1), 5) }
     }
 
     public static let moodLabels = ["Very low", "Low", "Okay", "Good", "Very good"]

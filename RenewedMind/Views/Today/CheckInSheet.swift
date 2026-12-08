@@ -7,6 +7,10 @@ struct CheckInSheet: View {
     @State private var mood: Int
     @State private var factors: Set<CheckInFactor> = []
     @State private var note = ""
+    @State private var energy: Int?
+    @State private var stress: Int?
+    @State private var sleepHours = 7.5
+    @State private var loggedSleep = false
 
     init(initialMood: Int) {
         _mood = State(initialValue: min(max(initialMood, 1), 5))
@@ -45,6 +49,19 @@ struct CheckInSheet: View {
                             }
                         }
                     }
+                    scaleSection(title: "Energy", low: "Drained", high: "Energized", id: "energy", value: $energy)
+                    scaleSection(title: "Stress", low: "Calm", high: "Very stressed", id: "stress", value: $stress)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Toggle("Log last night's sleep", isOn: $loggedSleep)
+                            .font(.headline)
+                            .accessibilityIdentifier("checkin.sleepToggle")
+                        if loggedSleep {
+                            Stepper(value: $sleepHours, in: 0...14, step: 0.5) {
+                                Text("\(sleepHours, specifier: "%.1f") hours")
+                            }
+                            .accessibilityIdentifier("checkin.sleep")
+                        }
+                    }
                     factorSection(title: "What's weighing on you?", factors: CheckInFactor.challenges, color: Palette.rose)
                     factorSection(title: "What's going well?", factors: CheckInFactor.strengths, color: Palette.teal)
                     VStack(alignment: .leading, spacing: 8) {
@@ -72,12 +89,46 @@ struct CheckInSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         let ordered = CheckInFactor.allCases.filter { factors.contains($0) }
-                        model.addCheckIn(mood: mood, factors: ordered, note: note)
+                        model.addCheckIn(mood: mood, factors: ordered, note: note, energy: energy,
+                                         sleepHours: loggedSleep ? sleepHours : nil, stress: stress)
                         dismiss()
                     }
                     .accessibilityIdentifier("checkin.save")
                 }
             }
+        }
+    }
+
+    private func scaleSection(title: String, low: String, high: String, id: String,
+                              value: Binding<Int?>) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(.headline)
+            HStack(spacing: 8) {
+                ForEach(1...5, id: \.self) { level in
+                    Button {
+                        value.wrappedValue = value.wrappedValue == level ? nil : level
+                        Haptics.tap()
+                    } label: {
+                        Text("\(level)")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                            .background(value.wrappedValue == level ? Palette.teal : Palette.card,
+                                        in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .foregroundStyle(value.wrappedValue == level ? Color.white : Color.primary)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(title) \(level) of 5")
+                    .accessibilityAddTraits(value.wrappedValue == level ? .isSelected : [])
+                    .accessibilityIdentifier("checkin.\(id).\(level)")
+                }
+            }
+            HStack {
+                Text(low)
+                Spacer()
+                Text(high)
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
         }
     }
 
