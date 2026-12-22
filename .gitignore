@@ -17,3 +17,4 @@ Packages/RenewedMindKit/.swiftpm/
 
 # macOS
 .DS_Store
+_bmad/render/
