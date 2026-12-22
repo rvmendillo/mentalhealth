@@ -74,12 +74,13 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Toggle("Lock with Face ID", isOn: Binding(
+                    Toggle("Lock with \(DataKeyStore.biometryName)", isOn: Binding(
                         get: { model.faceIDLock },
                         set: { on in
                             if on { confirmingLock = true } else { Task { await model.setFaceIDLock(false) } }
                         }
                     ))
+                    .disabled(!DataKeyStore.canUseBiometrics && !model.faceIDLock)
                     .accessibilityIdentifier("settings.faceIDLock")
                     if let exportURL {
                         ShareLink(item: exportURL) {
@@ -101,7 +102,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Your data")
                 } footer: {
-                    Text("Your journal is encrypted and stored only on this device. With Face ID lock on, the app opens only after Face ID. Deleting removes everything, including your saved API key.")
+                    Text("Your journal is encrypted and stored only on this device. With the lock on, the app opens only after \(DataKeyStore.biometryName). \(DataKeyStore.canUseBiometrics ? "" : "Set up Face ID or Touch ID in iOS Settings to use the lock. ")Deleting removes everything, including your saved API key.")
                 }
 
                 Section {
@@ -283,7 +284,7 @@ struct AboutSourcesView: View {
                 Text("English etymologies are summarized from the Online Etymology Dictionary and Wiktionary, avoiding popular myths.")
             }
             Section("Privacy") {
-                Text("Your journal, check-ins, and settings are stored only on this device, encrypted with AES-256-GCM under a key held by this iPhone's Secure Enclave, and protected by iOS data protection. You can also require Face ID to open the app. "Export my data" writes a readable copy you choose where to keep. Your API key is stored in the iOS Keychain. Renewed Mind has no accounts, ads, or analytics.")
+                Text("Your journal, check-ins, and settings are stored only on this device, encrypted with AES-256-GCM under a key held by this iPhone's Secure Enclave, and protected by iOS data protection. You can also require Face ID to open the app. “Export my data” writes a readable copy you choose where to keep. Your API key is stored in the iOS Keychain. Renewed Mind has no accounts, ads, or analytics.")
                 Text("When you choose Claude, the thought you are reflecting on is sent to Anthropic over an encrypted connection to generate a response. Apple Intelligence reflections run entirely on your device.")
             }
         }

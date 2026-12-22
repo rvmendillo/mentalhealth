@@ -518,6 +518,16 @@ final class RenewedMindUITests: XCTestCase {
         XCTAssertTrue(lock.exists, "Lock with Face ID switch is shown")
         XCTAssertEqual(lock.value as? String, "0", "the lock is off by default")
         snap("50-Settings-FaceID-Lock")
+        if lock.isEnabled {
+            // REQ-13: turning the lock on warns first; Cancel leaves it off.
+            lock.tap()
+            let warning = anyElement(containing: "Export")
+            XCTAssertTrue(warning.waitForExistence(timeout: 5), "the Face ID warning mentions exporting")
+            snap("51-Settings-FaceID-Warning")
+            app.buttons["Cancel"].firstMatch.tap()
+            XCTAssertEqual(lock.value as? String, "0", "Cancel keeps the lock off")
+        }
+        // Otherwise the simulator has no enrolled Face ID, so the switch is disabled and cannot be tapped.
         app.buttons["settings.done"].firstMatch.tap()
         app.terminate()
 

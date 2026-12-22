@@ -52,12 +52,31 @@ struct DataKeyStore: Sendable {
         }
     }
 
+    /// Updates the item in place, or adds it when missing. Never deletes first, so a failed write keeps the old item.
     private func write(_ data: Data, _ account: String) throws {
-        SecItemDelete(base(account) as CFDictionary)
+        let attributes: [String: Any] = [
+            kSecValueData as String: data,
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly, // never synced or backed up
+        ]
+        let status = SecItemUpdate(base(account) as CFDictionary, attributes as CFDictionary)
+        if status == errSecSuccess { return }
+        guard status == errSecItemNotFound else { throw DataCipherError.unavailable }
         var add = base(account)
-        add[kSecValueData as String] = data
-        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly // never synced or backed up
+        add.merge(attributes) { _, new in new }
         guard SecItemAdd(add as CFDictionary, nil) == errSecSuccess else { throw DataCipherError.unavailable }
+    }
+
+    /// The item's data; `.notFound` → nil; any other failure → `.unavailable`.
+    private func readOrNil(_ account: String) throws -> Data? {
+        switch read(account) {
+        case .found(let data): return data
+        case .notFound: return nil
+        case .failed: throw DataCipherError.unavailable
+        }
+    }
+
+    private func isEnclave(_ account: String) throws -> Bool {
+        try readOrNil(Account.kind(account)) == Data("enclave".utf8)
     }
 
     private func delete(_ account: String) { SecItemDelete(base(account) as CFDictionary) }
@@ -92,11 +111,8 @@ struct DataKeyStore: Sendable {
 
     /// The device key in `account`. A missing key is `.damaged`; one that cannot be read now is `.unavailable`.
     private func deviceKey(_ account: String, context: LAContext?) throws -> DeviceKeyAgreement {
-        guard case .found(let blob) = read(account) else {
-            if case .notFound = read(account) { throw DataCipherError.damaged }
-            throw DataCipherError.unavailable
-        }
-        if case .found(let kind) = read(Account.kind(account)), kind == Data("enclave".utf8) {
+        guard let blob = try readOrNil(account) else { throw DataCipherError.damaged }
+        if try isEnclave(account) {
             do {
                 return EnclaveKey(key: try SecureEnclave.P256.KeyAgreement.PrivateKey(
                     dataRepresentation: blob, authenticationContext: context))
@@ -126,11 +142,7 @@ struct DataKeyStore: Sendable {
         case .found(let data):
             guard let wrap = try? WrappedKey.decode(data) else { return try makeNewDataKey() }
             let account = wrap.lock ? Account.face : Account.device
-            let isEnclave: Bool = {
-                if case .found(let kind) = read(Account.kind(account)) { return kind == Data("enclave".utf8) }
-                return false
-            }()
-            if wrap.lock && !isEnclave {
+            if wrap.lock, try !isEnclave(account) {
                 // A software key (the simulator) has no Face ID of its own: ask first.
                 try await authenticate()
             }
@@ -170,8 +182,8 @@ struct DataKeyStore: Sendable {
             try write(try DataVault.wrap(key, for: face, lock: true).encoded(), Account.wrap)
         } else {
             let device: P256.KeyAgreement.PublicKey
-            if case .found = read(Account.device), let existing = try? deviceKey(Account.device, context: nil) {
-                device = existing.publicKey
+            if try readOrNil(Account.device) != nil {
+                device = try deviceKey(Account.device, context: nil).publicKey
             } else {
                 device = try makeDeviceKey(Account.device, faceID: false)
             }
@@ -194,6 +206,13 @@ struct DataKeyStore: Sendable {
         } catch {
             throw DataCipherError.unavailable
         }
+    }
+
+    /// "Face ID" or "Touch ID", as this device has.
+    static var biometryName: String {
+        let context = LAContext()
+        _ = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)
+        return context.biometryType == .touchID ? "Touch ID" : "Face ID"
     }
 
     /// True when this device can use Face ID or Touch ID.

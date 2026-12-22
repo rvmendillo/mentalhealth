@@ -61,12 +61,51 @@ final class DataCipherStoreTests: XCTestCase {
         for store in [DataStore(fileURL: url, cipher: FakeCipher(failOpen: .unavailable)), DataStore(fileURL: url)] {
             let (data, outcome) = store.load()
             XCTAssertEqual(outcome, .locked)
-            XCTAssertEqual(data, AppData(profile: data.profile))
+            XCTAssertEqual(data, AppData(profile: data.profile), "an empty AppData (createdAt differs per instance)")
             XCTAssertThrowsError(try store.save(AppData()))
             XCTAssertEqual(try Data(contentsOf: url), before, "file untouched")
         }
         let dir = url.deletingLastPathComponent()
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: dir.path), ["data.json"])
+    }
+
+    // REQ-08: setting a cipher after a locked load still refuses to overwrite the unopened file.
+    func testCipherSetAfterLockedLoadStillRefusesSave() throws {
+        let url = TestSupport.temporaryURL()
+        try DataStore(fileURL: url, cipher: FakeCipher()).save(sample())
+        let before = try Data(contentsOf: url)
+        let store = DataStore(fileURL: url)
+        XCTAssertEqual(store.load().1, .locked)
+        store.cipher = FakeCipher()
+        XCTAssertThrowsError(try store.save(AppData()))
+        XCTAssertEqual(try Data(contentsOf: url), before)
+        XCTAssertEqual(store.load().1, .loaded, "a successful load allows saving again")
+        XCTAssertNoThrow(try store.save(sample()))
+    }
+
+    // A record of a later version is kept, not treated as corrupt.
+    func testUnknownRecordVersionIsLocked() throws {
+        let url = TestSupport.temporaryURL()
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let bytes = Data(#"{"data":"AAAA","iv":"AAAA","v":2}"#.utf8)
+        try bytes.write(to: url)
+        let store = DataStore(fileURL: url, cipher: FakeCipher())
+        XCTAssertEqual(store.load().1, .locked)
+        XCTAssertThrowsError(try store.save(AppData()))
+        XCTAssertEqual(try Data(contentsOf: url), bytes)
+    }
+
+    // A non-DataCipherError from open keeps the file.
+    func testOtherOpenErrorKeepsFile() throws {
+        struct Other: Error {}
+        struct Throwing: DataCipher {
+            func seal(_ plain: Data) throws -> Data { plain }
+            func open(_ record: Data) throws -> Data { throw Other() }
+        }
+        let url = TestSupport.temporaryURL()
+        try DataStore(fileURL: url, cipher: FakeCipher()).save(sample())
+        XCTAssertEqual(DataStore(fileURL: url, cipher: Throwing()).load().1, .locked)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
     }
 
     // REQ-11: a record that does not open is moved aside and a fresh store starts.

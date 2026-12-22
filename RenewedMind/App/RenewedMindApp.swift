@@ -61,6 +61,27 @@ final class LaunchGate: ObservableObject {
             keys = DataKeyStore()
         }
         Task { await unlock() }
+        // The Keychain cannot be read before the first unlock: try again once protected data is available.
+        protectedDataObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in await self?.unlock() }
+        }
+    }
+
+    private var protectedDataObserver: NSObjectProtocol?
+
+    /// Erases the saved file and keys and opens with a fresh key (the Face ID key may be gone for good).
+    func startOver() async {
+        guard model == nil else { return }
+        do {
+            try store.deleteAll()
+        } catch {
+            lastAttemptFailed = true
+            return
+        }
+        keys.reset()
+        await unlock()
     }
 
     var isLockOn: Bool { keys.isLockOn }
@@ -75,13 +96,14 @@ final class LaunchGate: ObservableObject {
             lastAttemptFailed = true // stays locked; the saved file is left alone
             return
         }
-        let (_, outcome) = store.load()
-        if outcome == .locked {
+        let loaded = store.load()
+        if loaded.1 == .locked {
             lastAttemptFailed = true
             return
         }
         lastAttemptFailed = false
-        let model = AppModel(store: store, keys: keys, isUITesting: isUITesting)
+        // One load: a moved-aside file (damaged file or wrap, REQ-11) reaches AppModel's recovery alert.
+        let model = AppModel(store: store, loaded: loaded, keys: keys, isUITesting: isUITesting)
         if isUITesting {
             if arguments.contains("-skipOnboarding") && !model.data.profile.hasCompletedOnboarding {
                 model.completeOnboarding(name: "Grace")
@@ -97,6 +119,7 @@ final class LaunchGate: ObservableObject {
 /// Shown until the saved data's key is open.
 struct LockView: View {
     @EnvironmentObject private var gate: LaunchGate
+    @State private var confirmingStartOver = false
 
     var body: some View {
         VStack(spacing: 20) {
@@ -121,10 +144,21 @@ struct LockView: View {
             .buttonStyle(.borderedProminent)
             .disabled(gate.isUnlocking)
             .accessibilityIdentifier("lock.unlock")
+            Button("Start over", role: .destructive) { confirmingStartOver = true }
+                .disabled(gate.isUnlocking)
+                .accessibilityIdentifier("lock.startOver")
             Spacer()
         }
         .padding(32)
         .accessibilityIdentifier("lock.screen")
+        .confirmationDialog("Erase and start over?", isPresented: $confirmingStartOver, titleVisibility: .visible) {
+            Button("Erase all saved data", role: .destructive) {
+                Task { await gate.startOver() }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("All saved data on this iPhone will be erased: check-ins, journal, and imported history. Use this only if Face ID can no longer unlock the app.")
+        }
     }
 }
 

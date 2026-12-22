@@ -16,3 +16,12 @@
 - source_plan: `_bmad-output/backlog/story-daylio-import-plan.md`
   summary: Test against a real Daylio Android export.
   evidence: The Android path is tested only with the app's own synthetic sample (maybe-false, medium).
+- source_plan: `_bmad-output/backlog/story-encrypt-saved-data-plan.md`
+  summary: Re-lock with Face ID when the app returns from the background, and hide content in the app-switcher snapshot.
+  evidence: The story asks for a lock at launch only; whether Basic Bodice re-locks on resume was not checked.
+- source_plan: `_bmad-output/backlog/story-encrypt-saved-data-plan.md`
+  summary: Move DataKeyStore's key-choice logic into the kit behind a Keychain protocol so setLock/openCipher get unit tests.
+  evidence: The app has no unit-test target; these paths are covered only by inspection and the lock-off UI test.
+- source_plan: `_bmad-output/backlog/story-encrypt-saved-data-plan.md`
+  summary: Re-seal or remove older plaintext `data.unreadable-*.json` backups and the export temp file.
+  evidence: They predate encryption or are user-requested exports; not part of the saved data file.

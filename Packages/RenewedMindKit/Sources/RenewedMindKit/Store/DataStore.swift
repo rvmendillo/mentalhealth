@@ -39,6 +39,12 @@ public struct SealedRecord: Codable, Equatable, Sendable {
         encoder.outputFormatting = [.sortedKeys]
         return try encoder.encode(self)
     }
+
+    /// True when `bytes` have the shape of a sealed record (`v`, `iv`, `data`) of any version.
+    public static func looksSealed(_ bytes: Data) -> Bool {
+        guard let object = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any] else { return false }
+        return object["v"] != nil && object["iv"] != nil && object["data"] != nil
+    }
 }
 
 /// Saves and loads `AppData` as a single file on the device: sealed with `cipher` when one is set,
@@ -53,7 +59,7 @@ public final class DataStore: @unchecked Sendable {
     /// The cipher used to seal on save and open on load.
     public var cipher: DataCipher? {
         get { lock.lock(); defer { lock.unlock() }; return _cipher }
-        set { lock.lock(); defer { lock.unlock() }; _cipher = newValue; lockedOut = false }
+        set { lock.lock(); defer { lock.unlock() }; _cipher = newValue }
     }
 
     public enum LoadOutcome: Equatable, Sendable {
@@ -99,14 +105,18 @@ public final class DataStore: @unchecked Sendable {
         guard fm.fileExists(atPath: fileURL.path) else { return (AppData(), .fresh) }
         do {
             var data = try Data(contentsOf: fileURL)
-            if SealedRecord.read(data) != nil {
-                guard let cipher = _cipher else {
+            if SealedRecord.looksSealed(data) {
+                // A record this version cannot read, or no key yet: keep the file as it is.
+                guard SealedRecord.read(data) != nil, let cipher = _cipher else {
                     lockedOut = true
                     return (AppData(), .locked)
                 }
                 do {
                     data = try cipher.open(data)
-                } catch DataCipherError.unavailable {
+                } catch DataCipherError.damaged {
+                    throw DataCipherError.damaged
+                } catch {
+                    // Face ID cancelled, or any other error than a damaged file: keep the file.
                     lockedOut = true
                     return (AppData(), .locked)
                 }
@@ -138,6 +148,13 @@ public final class DataStore: @unchecked Sendable {
         #else
         try data.write(to: fileURL, options: [.atomic])
         #endif
+    }
+
+    /// Refuses every save until a successful load or `deleteAll()` (for example when no key could be made).
+    public func refuseSaves() {
+        lock.lock()
+        defer { lock.unlock() }
+        lockedOut = true
     }
 
     /// Permanently removes the data file.

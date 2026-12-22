@@ -3,14 +3,14 @@ title: "Encrypt the app's saved data on the device"
 type: feature
 ticket: '2'
 created: '2026-12-22'
-status: in-progress
+status: built
 baseline_revision: 'd1efe9c13af2b65bcd5cda8486866f1e3734cac7'
 route: full
 route_source: pinned
 risk: high
-review: ''
-review_source: ''
-lenses_ran: []
+review: thorough
+review_source: pinned
+lenses_ran: [blind-hunter, edge-case-hunter, verification-gap, intent-alignment]
 review_loop_iteration: 0
 context: ['.specify/memory/constitution.md', 'openspec/changes/encrypt-saved-data/design.md', '_bmad-output/backlog/story-encrypt-saved-data.md']
 ---
@@ -81,3 +81,24 @@ context: ['.specify/memory/constitution.md', 'openspec/changes/encrypt-saved-dat
 - `npx -y @fission-ai/openspec@2.4.1 validate --all --strict`
 
 **Environment:** Swift on Linux: `export PATH=/opt/swift-dl/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin:$PATH`. No Xcode here: CryptoKit, Secure Enclave and app code compile only in CI; write them carefully. Reference scheme (read-only clone): `/home/user/rvmendillo/basic_bodice/ios/BodiceBlock/DeviceKey.swift`, `/home/user/rvmendillo/basic_bodice/ios/BodiceKit/Sources/NotesKit/Vault.swift`. Daylio import work is already committed; do not undo it.
+
+### Review pass 1 (bmad-code-review, thorough; 4 lenses)
+
+Verdicts: high 4, medium 6, low 2, false 1, deferred 3.
+
+| Verdict | Finding | Route / evidence |
+|---|---|---|
+| high | Unescaped quotes in privacy text break the build | patch |
+| high | deleteAllData `try?` can leave saves plain | patch |
+| high | Non-atomic Keychain write can drop the wrap | patch |
+| high | Face ID key invalidated leaves app locked forever | patch: Start over on lock screen |
+| medium | Double load loses the move-aside outcome | patch |
+| medium | Transient Keychain failure misread as missing | patch |
+| medium | `cipher` setter re-enables overwriting a locked file; load without lock | patch |
+| medium | Record v≠1 treated as corrupt | patch |
+| medium | Lock toggle available without biometrics | patch |
+| medium | REQ-13 warning untested | patch: UI test |
+| low | Weak assertion in testUnavailableKeyKeepsFile | patch |
+| low | Silent flip-back on toggle failure | patch |
+| false | Tests cite REQ IDs missing from the OpenSpec spec | IDs are the story's (REQ-01..13); the spec uses requirement names |
+| defer | Re-lock on resume; DataKeyStore unit tests; old plaintext backups | deferred-work.md |

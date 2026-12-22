@@ -23,8 +23,15 @@ final class AppModel: ObservableObject {
     private let coordinator: ReframeCoordinator
     private let recommender: RecommendationEngine
 
-    init(store: DataStore, keys: DataKeyStore? = nil, library: ContentLibrary = .shared,
-         keychain: KeychainStore = KeychainStore(), isUITesting: Bool = false) {
+    convenience init(store: DataStore, keys: DataKeyStore? = nil, library: ContentLibrary = .shared,
+                     keychain: KeychainStore = KeychainStore(), isUITesting: Bool = false) {
+        self.init(store: store, loaded: store.load(), keys: keys, library: library, keychain: keychain,
+                  isUITesting: isUITesting)
+    }
+
+    /// With data the caller already loaded from `store` (the launch gate loads once).
+    init(store: DataStore, loaded: (AppData, DataStore.LoadOutcome), keys: DataKeyStore? = nil,
+         library: ContentLibrary = .shared, keychain: KeychainStore = KeychainStore(), isUITesting: Bool = false) {
         self.store = store
         self.keys = keys
         self.faceIDLock = keys?.isLockOn ?? false
@@ -33,8 +40,8 @@ final class AppModel: ObservableObject {
         self.isUITesting = isUITesting
         self.coordinator = ReframeCoordinator(library: library)
         self.recommender = RecommendationEngine(library: library)
-        let (loaded, outcome) = store.load()
-        self.data = loaded
+        let (loadedData, outcome) = loaded
+        self.data = loadedData
         self.hasClaudeKey = isUITesting ? false : (keychain.load() != nil)
         if case .recoveredFromCorruption = outcome {
             alertMessage = "Your saved data couldn't be read, so a fresh journal was started. The unreadable file was kept on this device."
@@ -65,7 +72,11 @@ final class AppModel: ObservableObject {
     /// Rewraps the data key for the Face ID-only key (on) or the device key (off). Face ID is asked first;
     /// if it is cancelled nothing changes.
     func setFaceIDLock(_ on: Bool) async {
-        guard let keys, let cipher = store.cipher as? VaultCipher, on != faceIDLock else { return }
+        guard on != faceIDLock else { return }
+        guard let keys, let cipher = store.cipher as? VaultCipher else {
+            alertMessage = "Face ID lock isn't available right now."
+            return
+        }
         do {
             try await keys.setLock(on, key: cipher.key)
             faceIDLock = keys.isLockOn
@@ -406,16 +417,23 @@ final class AppModel: ObservableObject {
     }
 
     func deleteAllData() {
+        var deleted = true
         do {
             try store.deleteAll()
         } catch {
+            deleted = false
             alertMessage = "Couldn't delete: \(error.localizedDescription)"
         }
-        if let keys {
+        if deleted, let keys {
             // The data key's wrap goes too; a new key (lock off) seals whatever is saved next.
             keys.reset()
             faceIDLock = false
-            store.cipher = try? keys.makeNewDataKey()
+            do {
+                store.cipher = try keys.makeNewDataKey()
+            } catch {
+                store.refuseSaves() // never fall back to plain JSON
+                alertMessage = "A new encryption key couldn't be made, so nothing will be saved until the app is reopened."
+            }
         }
         keychain.delete()
         hasClaudeKey = false
