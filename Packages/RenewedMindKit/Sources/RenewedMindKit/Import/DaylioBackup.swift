@@ -29,10 +29,12 @@ public struct DaylioSummary: Codable, Equatable, Sendable {
     /// Daylio's own "longest chain" of days in a row, when the backup records it.
     public var longestChain: Int?
     public var importedAt: Date?
+    /// Date of the backup's latest entry; a later import replaces this summary only if it is as new or newer.
+    public var latestEntry: Date?
 
     public init(platform: String? = nil, goalCount: Int = 0, goalCheckIns: Int = 0, goalSuccessWeeks: Int = 0,
                 achievementsUnlocked: Int = 0, achievementsTotal: Int = 0, longestChain: Int? = nil,
-                importedAt: Date? = nil) {
+                importedAt: Date? = nil, latestEntry: Date? = nil) {
         self.platform = platform
         self.goalCount = goalCount
         self.goalCheckIns = goalCheckIns
@@ -41,11 +43,12 @@ public struct DaylioSummary: Codable, Equatable, Sendable {
         self.achievementsTotal = achievementsTotal
         self.longestChain = longestChain
         self.importedAt = importedAt
+        self.latestEntry = latestEntry
     }
 
     private enum CodingKeys: String, CodingKey {
         case platform, goalCount, goalCheckIns, goalSuccessWeeks, achievementsUnlocked, achievementsTotal
-        case longestChain, importedAt
+        case longestChain, importedAt, latestEntry
     }
 
     /// Lenient: every field is optional on disk.
@@ -59,7 +62,8 @@ public struct DaylioSummary: Codable, Equatable, Sendable {
             achievementsUnlocked: (try? c.decodeIfPresent(Int.self, forKey: .achievementsUnlocked)) ?? 0,
             achievementsTotal: (try? c.decodeIfPresent(Int.self, forKey: .achievementsTotal)) ?? 0,
             longestChain: try? c.decodeIfPresent(Int.self, forKey: .longestChain),
-            importedAt: try? c.decodeIfPresent(Date.self, forKey: .importedAt)
+            importedAt: try? c.decodeIfPresent(Date.self, forKey: .importedAt),
+            latestEntry: try? c.decodeIfPresent(Date.self, forKey: .latestEntry)
         )
     }
 }
@@ -138,7 +142,7 @@ public struct DaylioBackup: Sendable {
         for case let e as [String: Any] in rawEntries {
             guard let year = int(e["year"]), let month = int(e["month"]), let day = int(e["day"]),
                   let mood = int(e["mood"]) else { continue }
-            let title = (e["note_title"] as? String) ?? ""
+            let title = plainText((e["note_title"] as? String) ?? "")
             let body = plainText((e["note"] as? String) ?? "")
             let note = [title, body].filter { !$0.isEmpty }.joined(separator: "\n")
             entries.append(Entry(year: year, month: month, day: day, hour: int(e["hour"]) ?? 12,
@@ -169,8 +173,26 @@ public struct DaylioBackup: Sendable {
         return 6 - group
     }
 
-    /// Entries whose mood couldn't be mapped.
-    public var skippedCount: Int { entries.filter { mood(forMoodID: $0.moodID) == nil }.count }
+    /// Entries whose mood couldn't be mapped or whose date fields are invalid.
+    public func skippedCount(calendar: Calendar = .current) -> Int {
+        entries.filter { mood(forMoodID: $0.moodID) == nil || date(of: $0, calendar: calendar) == nil }.count
+    }
+
+    /// The entry's local date, or nil when a field is out of range or the day doesn't exist (e.g. 31 February).
+    func date(of e: Entry, calendar: Calendar) -> Date? {
+        guard (0...11).contains(e.month), (1...31).contains(e.day), (0...23).contains(e.hour),
+              (0...59).contains(e.minute) else { return nil }
+        var parts = DateComponents()
+        parts.year = e.year
+        parts.month = e.month + 1
+        parts.day = e.day
+        parts.hour = e.hour
+        parts.minute = e.minute
+        guard let date = calendar.date(from: parts) else { return nil }
+        let back = calendar.dateComponents([.year, .month, .day], from: date)
+        guard back.year == e.year, back.month == e.month + 1, back.day == e.day else { return nil }
+        return date
+    }
 
     /// Check-ins dated from each entry's own year/month/day/hour/minute in `calendar`.
     /// Ids are `daylio-<datetime ms>-<mood id>`; a backup can hold the same pair twice, so later
@@ -179,13 +201,7 @@ public struct DaylioBackup: Sendable {
         var occurrences: [String: Int] = [:]
         return entries.compactMap { e in
             guard let mood = mood(forMoodID: e.moodID) else { return nil }
-            var parts = DateComponents()
-            parts.year = e.year
-            parts.month = e.month + 1
-            parts.day = e.day
-            parts.hour = e.hour
-            parts.minute = e.minute
-            guard let date = calendar.date(from: parts) else { return nil }
+            guard let date = date(of: e, calendar: calendar) else { return nil }
             let tags = e.tagIDs.compactMap { tagNames[$0] }
             let base = "daylio-\(e.datetime)-\(e.moodID)"
             let n = (occurrences[base] ?? 0) + 1
@@ -210,8 +226,13 @@ public struct DaylioBackup: Sendable {
         }
         var summary = self.summary
         summary.importedAt = now
-        data.daylio = summary
-        return DaylioImportResult(added: added, alreadyImported: incoming.count - added, skipped: skippedCount)
+        summary.latestEntry = incoming.last?.date
+        let stored = data.daylio?.latestEntry
+        if data.daylio == nil || stored == nil || (summary.latestEntry ?? .distantPast) >= stored! {
+            data.daylio = summary
+        }
+        return DaylioImportResult(added: added, alreadyImported: incoming.count - added,
+                                  skipped: skippedCount(calendar: calendar))
     }
 
     // MARK: Helpers
@@ -234,7 +255,7 @@ public struct DaylioBackup: Sendable {
     /// Daylio notes may hold simple HTML; keep the words only.
     static func plainText(_ html: String) -> String {
         guard html.contains("<") || html.contains("&") else { return html.trimmingCharacters(in: .whitespacesAndNewlines) }
-        var text = html.replacingOccurrences(of: "<br>", with: "\n", options: .caseInsensitive)
+        var text = html.replacingOccurrences(of: "(?i)<br\\s*/?>", with: "\n", options: .regularExpression)
             .replacingOccurrences(of: "</p>", with: "\n", options: .caseInsensitive)
             .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
         for (entity, char) in [("&nbsp;", " "), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'"), ("&amp;", "&")] {

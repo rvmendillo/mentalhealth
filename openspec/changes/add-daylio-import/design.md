@@ -23,6 +23,6 @@ Kit code runs and is tested on Linux (`swift test`); the app is SwiftUI with Swi
 ## Risks / Trade-offs
 
 - [Daylio changes its format] → tolerant decoding; unknown keys ignored; missing `dayEntries` is an error.
-- [Large backups] → 1,647 entries decode in well under a second; inflate is linear.
+- [Large backups] → About 1,600 entries decode in well under a second; inflate is linear.
 - [Zip bombs] → cap the inflated size at 64 MB.
 - [Zip64 or encrypted backups] → reported as unreadable.

@@ -100,7 +100,7 @@ public struct DaylioReport: Equatable, Sendable {
     /// Builds the report from Daylio check-ins only. Returns nil when there are none.
     public static func make(checkIns all: [CheckIn], summary: DaylioSummary?,
                             calendar: Calendar = .current) -> DaylioReport? {
-        let checkIns = all.filter(\.isFromDaylio).sorted { $0.date < $1.date }
+        let checkIns = all.filter { $0.isFromDaylio && (1...5).contains($0.mood) }.sorted { $0.date < $1.date }
         guard let first = checkIns.first, let last = checkIns.last else { return nil }
 
         var byDay: [Date: [Int]] = [:]

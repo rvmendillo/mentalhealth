@@ -64,7 +64,7 @@ A person who kept a mood diary in Daylio can bring that history into Renewed Min
 | REQ-10 | Random bytes, truncated zip, JSON without entries | Error; data unchanged | Negative unit tests |
 | REQ-14–27 | Synthetic entries with known values | Each report section equals hand-computed values | Unit tests |
 | REQ-01, REQ-09, REQ-12–13 | UI test imports the sample backup | Result shown; report link and sections visible | UI test |
-| REQ-02 (real) | The person's backup (not committed) | 1,647 entries, 2023-10-25 to 2026-12-22, moods 5/4/3/2/1 = 741/431/283/147/45 | Opt-in unit test with `DAYLIO_BACKUP` |
+| REQ-02 (real) | The person's backup (not committed) | Counts, range and moods match the DAYLIO_EXPECT_* values set locally | Opt-in unit test with `DAYLIO_BACKUP` |
 
 Verify: Import the backup in Settings, open Insights → Daylio report, and compare the counts with the Daylio app.
 

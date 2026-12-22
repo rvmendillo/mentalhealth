@@ -62,5 +62,5 @@ The report SHALL list activities used at least three times with the average mood
 WHEN the backup holds goals or achievements, the report SHALL show goal check-ins, successful weeks, and unlocked achievements.
 
 #### Scenario: Goal data
-- **WHEN** the backup has 517 goal check-ins
-- **THEN** the report shows 517 goal check-ins
+- **WHEN** the backup has 12 goal check-ins
+- **THEN** the report shows 12 goal check-ins

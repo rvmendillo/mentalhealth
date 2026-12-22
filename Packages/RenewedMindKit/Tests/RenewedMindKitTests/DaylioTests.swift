@@ -35,14 +35,14 @@ final class ZipReaderTests: XCTestCase {
         XCTAssertEqual([UInt8](try reader.contents(of: reader.entries[0])), small)
     }
 
-    func testCorruptInput() {
+    func testCorruptInput() throws {
         XCTAssertThrowsError(try Inflate.inflate([0xFF, 0xFF, 0xFF]))
         XCTAssertThrowsError(try Inflate.inflate(Array(b64("y0jNyclXyEAiUxIrczLzAQ==").prefix(5))))
         XCTAssertThrowsError(try ZipReader(data: Data([1, 2, 3])))
         var zip = [UInt8](DaylioSample.storedZip(name: "a.txt", contents: Data(small)))
         zip[30 + 5 + 2] ^= 0xFF  // flip a content byte
-        let reader = try? ZipReader(data: Data(zip))
-        XCTAssertThrowsError(try reader?.contents(of: reader!.entries[0])) {
+        let reader = try XCTUnwrap(try? ZipReader(data: Data(zip)))
+        XCTAssertThrowsError(try reader.contents(of: reader.entries[0])) {
             XCTAssertEqual($0 as? ZipError, .checksumMismatch)
         }
     }
@@ -82,7 +82,7 @@ final class DaylioTests: XCTestCase {
         XCTAssertEqual(backup.entries.count, 8)
         let checkIns = backup.checkIns(calendar: calendar)
         XCTAssertEqual(checkIns.count, 7)
-        XCTAssertEqual(backup.skippedCount, 1)
+        XCTAssertEqual(backup.skippedCount(calendar: calendar), 1)
         XCTAssertEqual(checkIns.map(\.mood), [5, 4, 3, 4, 2, 2, 2])
         let first = checkIns[0]
         XCTAssertEqual(first.date, TestSupport.date(2026, 1, 5, 9, 12, calendar: calendar))
@@ -177,8 +177,37 @@ final class DaylioTests: XCTestCase {
         XCTAssertEqual(try data.importDaylio(file, calendar: calendar).added, 0)
     }
 
+    func testOutOfRangeFieldsAreSkipped() throws {
+        var json = DaylioSample.json(Array(items.prefix(2)), calendar: calendar)
+        var entries = json["dayEntries"] as! [[String: Any]]
+        entries[1]["month"] = 12
+        var bad = entries[0]; bad["day"] = 31; bad["month"] = 1; bad["datetime"] = 1  // 31 February
+        entries.append(bad)
+        json["dayEntries"] = entries
+        var data = AppData()
+        let result = try data.importDaylio(DaylioSample.backup(json), calendar: calendar)
+        XCTAssertEqual(result.added, 1)
+        XCTAssertEqual(result.skipped, 2)
+    }
+
+    func testOlderBackupKeepsNewerSummary() throws {
+        var data = AppData()
+        try data.importDaylio(sample(), calendar: calendar)
+        let older = DaylioSample.backup(DaylioSample.json(Array(items.prefix(1)), goalCheckIns: 1, calendar: calendar))
+        try data.importDaylio(older, calendar: calendar)
+        XCTAssertEqual(data.daylio?.goalCheckIns, 517)
+    }
+
+    func testReportIgnoresOutOfRangeMood() {
+        var bad = CheckIn(mood: 3, externalID: "daylio-1-1")
+        bad.mood = 9
+        XCTAssertEqual(DaylioReport.make(checkIns: [bad, CheckIn(mood: 4, externalID: "daylio-2-2")], summary: nil)?.moodCounts,
+                       [0, 0, 0, 1, 0])
+    }
+
     func testNotesBecomePlainText() {
         XCTAssertEqual(DaylioBackup.plainText("<p>Good <b>day</b> &amp; rest</p>"), "Good day & rest")
+        XCTAssertEqual(DaylioBackup.plainText("a<br/>b<BR />c"), "a\nb\nc")
     }
 
     // MARK: Report (REQ-14..27)
@@ -275,24 +304,33 @@ final class DaylioTests: XCTestCase {
 }
 
 /// Opt-in check against a real backup: `DAYLIO_BACKUP=<path> swift test --filter DaylioRealBackupTests`.
+/// Expected values are optional and come from the environment, never from this file:
+/// DAYLIO_EXPECT_ENTRIES, DAYLIO_EXPECT_MOODS ("a,b,c,d,e" for moods 5…1), DAYLIO_EXPECT_FIRST, DAYLIO_EXPECT_LAST (yyyy-MM-dd).
 /// Prints counts only, never entry contents.
 final class DaylioRealBackupTests: XCTestCase {
     func testRealBackup() throws {
-        guard let path = ProcessInfo.processInfo.environment["DAYLIO_BACKUP"] else {
+        let env = ProcessInfo.processInfo.environment
+        guard let path = env["DAYLIO_BACKUP"] else {
             throw XCTSkip("Set DAYLIO_BACKUP to a Daylio backup file to run this test.")
         }
+        let calendar = TestSupport.calendar()
         let file = try Data(contentsOf: URL(fileURLWithPath: path))
-        let started = Date()
         var data = AppData()
-        let result = try data.importDaylio(file)
-        let elapsed = Date().timeIntervalSince(started)
-        let report = try XCTUnwrap(DaylioReport.make(checkIns: data.checkIns, summary: data.daylio))
-        print("Daylio real backup: entries \(report.entryCount), days \(report.daysLogged), moods 5…1 \(Array(report.moodCounts.reversed())), skipped \(result.skipped), stability \(report.stability?.score ?? -1), goal check-ins \(data.daylio?.goalCheckIns ?? 0), parse \(String(format: "%.2f", elapsed))s")
-        XCTAssertEqual(result.added, 1647)
-        XCTAssertEqual(Array(report.moodCounts.reversed()), [741, 431, 283, 147, 45])
-        XCTAssertLessThan(elapsed, 5)
-        let firstDay = Calendar.current.dateComponents([.year, .month, .day], from: report.firstDate)
-        XCTAssertEqual([firstDay.year, firstDay.month, firstDay.day], [2023, 10, 25])
-        XCTAssertEqual(try data.importDaylio(file).added, 0)
+        let result = try data.importDaylio(file, calendar: calendar)
+        let report = try XCTUnwrap(DaylioReport.make(checkIns: data.checkIns, summary: data.daylio, calendar: calendar))
+        print("Daylio real backup: entries \(report.entryCount), days \(report.daysLogged), skipped \(result.skipped)")
+        XCTAssertGreaterThan(result.added, 0)
+        if let expected = env["DAYLIO_EXPECT_ENTRIES"].flatMap(Int.init) { XCTAssertEqual(result.added, expected) }
+        if let moods = env["DAYLIO_EXPECT_MOODS"] {
+            XCTAssertEqual(Array(report.moodCounts.reversed()), moods.split(separator: ",").compactMap { Int($0) })
+        }
+        let formatter = DateFormatter()
+        formatter.calendar = calendar
+        formatter.timeZone = calendar.timeZone
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        if let first = env["DAYLIO_EXPECT_FIRST"] { XCTAssertEqual(formatter.string(from: report.firstDate), first) }
+        if let last = env["DAYLIO_EXPECT_LAST"] { XCTAssertEqual(formatter.string(from: report.lastDate), last) }
+        XCTAssertEqual(try data.importDaylio(file, calendar: calendar).added, 0)
     }
 }

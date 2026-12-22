@@ -125,7 +125,7 @@ struct DaylioReportView: View {
                 .frame(height: 140)
                 .accessibilityLabel("Mood stability by month chart")
             }
-            Text("Months with at least \(MoodStability.minimumDays) logged days. \(DaylioReport.stabilityNote) This describes a pattern; it is not a diagnosis.")
+            Text("Months with at least \(MoodStability.minimumDays) logged days. Changes are measured between consecutive logged days, even when days in between were not logged. \(DaylioReport.stabilityNote) This describes a pattern; it is not a diagnosis.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .accessibilityIdentifier("daylio.stabilityNote")
@@ -221,7 +221,8 @@ enum MoodColor {
 /// One row per month, one cell per day; empty days are faint.
 struct YearPixelsGrid: View {
     let year: DaylioReport.YearPixels
-    @Environment(\.calendar) private var calendar
+    /// Same calendar the report used to build its day keys.
+    private let calendar = Calendar.current
 
     var body: some View {
         Canvas { context, size in

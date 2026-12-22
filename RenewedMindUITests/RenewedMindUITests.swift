@@ -305,6 +305,7 @@ final class RenewedMindUITests: XCTestCase {
         let stability = element("insights.stabilityScore")
         XCTAssertTrue(stability.waitForExistence(timeout: 10))
         XCTAssertFalse(element("insights.stabilityEmpty").exists)
+        XCTAssertFalse(element("insights.daylioReport").exists, "No Daylio link without imported entries")
         let chart = element("insights.energyChart")
         reveal(chart)
         snap("22-Insights-Stability-Energy")
@@ -519,6 +520,10 @@ final class RenewedMindUITests: XCTestCase {
         let importButton = element("settings.importDaylio")
         reveal(importButton)
         snap("41-Settings-Import-Daylio")
+        importButton.tap()
+        let cancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 10), "Document picker opens")
+        cancel.tap()
         app.buttons["settings.done"].firstMatch.tap()
 
         tapTab("Insights")
@@ -527,7 +532,9 @@ final class RenewedMindUITests: XCTestCase {
         XCTAssertTrue(link.waitForExistence(timeout: 10))
         link.tap()
         XCTAssertTrue(app.navigationBars["Daylio report"].waitForExistence(timeout: 10))
-        XCTAssertTrue(anyElement(containing: "60").waitForExistence(timeout: 5))
+        let entries = element("daylio.entries")
+        XCTAssertTrue(entries.waitForExistence(timeout: 5))
+        XCTAssertTrue(entries.label.contains("60"), entries.label)
         snap("42-Daylio-Report-Overview")
         for id in ["daylio.monthlyChart", "daylio.pixels", "daylio.stabilityScore", "daylio.stabilityNote",
                    "daylio.weekdays", "daylio.activities", "daylio.goals"] {
