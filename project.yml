@@ -35,6 +35,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
+        NSFaceIDUsageDescription: Face ID unlocks your encrypted journal when you turn on Lock with Face ID.
         UIBackgroundModes:
           - audio
         UILaunchScreen:

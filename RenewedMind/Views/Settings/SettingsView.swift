@@ -12,6 +12,7 @@ struct SettingsView: View {
     @State private var confirmingDelete = false
     @State private var exportURL: URL?
     @State private var importingDaylio = false
+    @State private var confirmingLock = false
 
     var body: some View {
         NavigationStack {
@@ -73,6 +74,13 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Toggle("Lock with Face ID", isOn: Binding(
+                        get: { model.faceIDLock },
+                        set: { on in
+                            if on { confirmingLock = true } else { Task { await model.setFaceIDLock(false) } }
+                        }
+                    ))
+                    .accessibilityIdentifier("settings.faceIDLock")
                     if let exportURL {
                         ShareLink(item: exportURL) {
                             Label("Share my data (JSON)", systemImage: "square.and.arrow.up")
@@ -93,7 +101,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Your data")
                 } footer: {
-                    Text("Your journal is stored only on this device. Deleting removes everything, including your saved API key.")
+                    Text("Your journal is encrypted and stored only on this device. With Face ID lock on, the app opens only after Face ID. Deleting removes everything, including your saved API key.")
                 }
 
                 Section {
@@ -123,6 +131,14 @@ struct SettingsView: View {
             .onAppear(perform: load)
             .onChange(of: reminderOn) { _, _ in applyReminder() }
             .onChange(of: reminderTime) { _, _ in applyReminder() }
+            .confirmationDialog("Lock with Face ID?", isPresented: $confirmingLock, titleVisibility: .visible) {
+                Button("Turn on Face ID lock") {
+                    Task { await model.setFaceIDLock(true) }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("If Face ID is changed or reset on this iPhone, your saved data can no longer be opened. Export your data first to keep a copy you can read.")
+            }
             .confirmationDialog("Delete all data?", isPresented: $confirmingDelete, titleVisibility: .visible) {
                 Button("Delete everything", role: .destructive) {
                     model.deleteAllData()
@@ -267,7 +283,7 @@ struct AboutSourcesView: View {
                 Text("English etymologies are summarized from the Online Etymology Dictionary and Wiktionary, avoiding popular myths.")
             }
             Section("Privacy") {
-                Text("Your journal, check-ins, and settings are stored only on this device, protected by iOS data protection. Your API key is stored in the iOS Keychain. Renewed Mind has no accounts, ads, or analytics.")
+                Text("Your journal, check-ins, and settings are stored only on this device, encrypted with AES-256-GCM under a key held by this iPhone's Secure Enclave, and protected by iOS data protection. You can also require Face ID to open the app. "Export my data" writes a readable copy you choose where to keep. Your API key is stored in the iOS Keychain. Renewed Mind has no accounts, ads, or analytics.")
                 Text("When you choose Claude, the thought you are reflecting on is sent to Anthropic over an encrypted connection to generate a response. Apple Intelligence reflections run entirely on your device.")
             }
         }

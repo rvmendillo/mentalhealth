@@ -59,13 +59,16 @@ context: ['.specify/memory/constitution.md', 'openspec/changes/encrypt-saved-dat
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] Kit: DataCipher + DataStore changes + DataVault + tests.
-- [ ] App: DataKeyStore, launch gate + lock screen, Settings toggle, privacy text.
-- [ ] UI test, README, CHANGELOG.
+- [x] Kit: DataCipher + DataStore changes + DataVault + tests.
+- [x] App: DataKeyStore, launch gate + lock screen, Settings toggle, privacy text.
+- [x] UI test, README, CHANGELOG.
 
 **Acceptance Criteria:** story REQ-01..13.
 
 ## Implementation Notes
+
+- Kit: `DataCipher`, `DataCipherError {unavailable, damaged}`, `SealedRecord` and `LoadOutcome.locked` in `DataStore.swift`; a store that loads `.locked` refuses to save, so the file is never overwritten. `DataVault.swift` (CryptoKit only) holds the Bodice layout, `WrappedKey`, `wrap`/`unwrap` (device-key errors map to `.unavailable`, AES failures to `.damaged`) and `VaultCipher`.
+- App: `DataKeyStore` reads Keychain status precisely (only `errSecItemNotFound` counts as missing; other failures are `.unavailable`). A wrap that does not open (`.damaged`) gets a new key, so the store then moves the old file aside (REQ-11). `LaunchGate` in `RenewedMindApp.swift` builds `AppModel` only after the key opens; `LockView` otherwise. Delete-all resets the keys and installs a new data key at once. `NSFaceIDUsageDescription` added to `project.yml` and `Info.plist`.
 
 ## Plan Change Log
 

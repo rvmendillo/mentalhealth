@@ -507,6 +507,31 @@ final class RenewedMindUITests: XCTestCase {
         snap("21-Science")
     }
 
+    /// Story 2: the saved data is encrypted; with the lock off the app reopens its saved data with no prompt.
+    func testEncryptedDataReopensAndLockSwitchExists() {
+        launch()
+        let settings = element("today.settings")
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        settings.tap()
+        let lock = element("settings.faceIDLock")
+        reveal(lock)
+        XCTAssertTrue(lock.exists, "Lock with Face ID switch is shown")
+        XCTAssertEqual(lock.value as? String, "0", "the lock is off by default")
+        snap("50-Settings-FaceID-Lock")
+        app.buttons["settings.done"].firstMatch.tap()
+        app.terminate()
+
+        // Relaunch without resetting: the sealed file opens with the device key, no lock screen.
+        let again = XCUIApplication()
+        again.launchArguments = ["-uiTesting"]
+        again.launch()
+        app = again
+        let greeting = element("today.greeting")
+        XCTAssertTrue(greeting.waitForExistence(timeout: 10))
+        XCTAssertTrue(greeting.label.contains("Grace"), greeting.label)
+        XCTAssertFalse(element("lock.screen").exists)
+    }
+
     func testDaylioImportShowsReport() {
         launch(extraArguments: ["-importSampleDaylio"])
         let result = anyElement(containing: "Imported 60 entries from Daylio")

@@ -4,26 +4,84 @@ import RenewedMindKit
 
 @main
 struct RenewedMindApp: App {
-    @StateObject private var model: AppModel
+    @StateObject private var gate = LaunchGate()
     @StateObject private var speaker = AffirmationSpeaker()
+
+    var body: some Scene {
+        WindowGroup {
+            Group {
+                if let model = gate.model {
+                    RootView()
+                        .environmentObject(model)
+                } else {
+                    LockView()
+                }
+            }
+            .environmentObject(gate)
+            .environmentObject(speaker)
+            .tint(Palette.teal)
+        }
+    }
+}
+
+/// Opens the saved data's key before anything is shown (story 2). With the lock off this needs no prompt; with
+/// "Lock with Face ID" on, the lock screen stays until Face ID opens the key. A cancelled or failed Face ID never
+/// touches the saved file.
+@MainActor
+final class LaunchGate: ObservableObject {
+    @Published private(set) var model: AppModel?
+    @Published private(set) var isUnlocking = false
+    @Published private(set) var lastAttemptFailed = false
+
+    let isUITesting: Bool
+    let keys: DataKeyStore
+    private let store: DataStore
+    private let arguments: [String]
 
     init() {
         let arguments = ProcessInfo.processInfo.arguments
+        self.arguments = arguments
         let isUITesting = arguments.contains("-uiTesting")
-        let store: DataStore
+        self.isUITesting = isUITesting
         if isUITesting {
             let url = FileManager.default.temporaryDirectory
                 .appendingPathComponent("RenewedMindUITests", isDirectory: true)
                 .appendingPathComponent("data.json")
             store = DataStore(fileURL: url)
-            if arguments.contains("-resetData") { try? store.deleteAll() }
+            keys = DataKeyStore(service: "com.renewedmind.app.datakey.uitests")
+            if arguments.contains("-resetData") {
+                try? store.deleteAll()
+                keys.reset()
+            }
             UIView.setAnimationsEnabled(false)
         } else {
             let url = (try? DataStore.defaultURL())
                 ?? FileManager.default.temporaryDirectory.appendingPathComponent("RenewedMind-data.json")
             store = DataStore(fileURL: url)
+            keys = DataKeyStore()
         }
-        let model = AppModel(store: store, isUITesting: isUITesting)
+        Task { await unlock() }
+    }
+
+    var isLockOn: Bool { keys.isLockOn }
+
+    func unlock() async {
+        guard model == nil, !isUnlocking else { return }
+        isUnlocking = true
+        defer { isUnlocking = false }
+        do {
+            store.cipher = try await keys.openCipher()
+        } catch {
+            lastAttemptFailed = true // stays locked; the saved file is left alone
+            return
+        }
+        let (_, outcome) = store.load()
+        if outcome == .locked {
+            lastAttemptFailed = true
+            return
+        }
+        lastAttemptFailed = false
+        let model = AppModel(store: store, keys: keys, isUITesting: isUITesting)
         if isUITesting {
             if arguments.contains("-skipOnboarding") && !model.data.profile.hasCompletedOnboarding {
                 model.completeOnboarding(name: "Grace")
@@ -32,16 +90,41 @@ struct RenewedMindApp: App {
             if arguments.contains("-importSampleDaylio") { model.importSampleDaylio() }
             model.setAIMode(arguments.contains("-onDeviceAI") ? .onDevice : .offline)
         }
-        _model = StateObject(wrappedValue: model)
+        self.model = model
     }
+}
 
-    var body: some Scene {
-        WindowGroup {
-            RootView()
-                .environmentObject(model)
-                .environmentObject(speaker)
-                .tint(Palette.teal)
+/// Shown until the saved data's key is open.
+struct LockView: View {
+    @EnvironmentObject private var gate: LaunchGate
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Spacer()
+            Image(systemName: "lock.fill")
+                .font(.system(size: 48))
+                .foregroundStyle(Palette.teal)
+            Text("Renewed Mind is locked")
+                .font(.title2.bold())
+            if gate.lastAttemptFailed {
+                Text("Your journal is safe on this device. Unlock to continue.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            Button {
+                Task { await gate.unlock() }
+            } label: {
+                Label(gate.isLockOn ? "Unlock with Face ID" : "Unlock", systemImage: gate.isLockOn ? "faceid" : "lock.open")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(gate.isUnlocking)
+            .accessibilityIdentifier("lock.unlock")
+            Spacer()
         }
+        .padding(32)
+        .accessibilityIdentifier("lock.screen")
     }
 }
 

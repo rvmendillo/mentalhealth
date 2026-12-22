@@ -17,12 +17,17 @@ final class AppModel: ObservableObject {
     let isUITesting: Bool
     private let store: DataStore
     private let keychain: KeychainStore
+    private let keys: DataKeyStore?
+    /// True when the saved data's key opens only with Face ID.
+    @Published private(set) var faceIDLock: Bool
     private let coordinator: ReframeCoordinator
     private let recommender: RecommendationEngine
 
-    init(store: DataStore, library: ContentLibrary = .shared, keychain: KeychainStore = KeychainStore(),
-         isUITesting: Bool = false) {
+    init(store: DataStore, keys: DataKeyStore? = nil, library: ContentLibrary = .shared,
+         keychain: KeychainStore = KeychainStore(), isUITesting: Bool = false) {
         self.store = store
+        self.keys = keys
+        self.faceIDLock = keys?.isLockOn ?? false
         self.library = library
         self.keychain = keychain
         self.isUITesting = isUITesting
@@ -52,6 +57,21 @@ final class AppModel: ObservableObject {
             try store.save(data)
         } catch {
             alertMessage = "Couldn't save: \(error.localizedDescription)"
+        }
+    }
+
+    // MARK: Face ID lock
+
+    /// Rewraps the data key for the Face ID-only key (on) or the device key (off). Face ID is asked first;
+    /// if it is cancelled nothing changes.
+    func setFaceIDLock(_ on: Bool) async {
+        guard let keys, let cipher = store.cipher as? VaultCipher, on != faceIDLock else { return }
+        do {
+            try await keys.setLock(on, key: cipher.key)
+            faceIDLock = keys.isLockOn
+        } catch {
+            faceIDLock = keys.isLockOn
+            alertMessage = on ? "Face ID lock wasn't turned on." : "Face ID lock wasn't turned off."
         }
     }
 
@@ -390,6 +410,12 @@ final class AppModel: ObservableObject {
             try store.deleteAll()
         } catch {
             alertMessage = "Couldn't delete: \(error.localizedDescription)"
+        }
+        if let keys {
+            // The data key's wrap goes too; a new key (lock off) seals whatever is saved next.
+            keys.reset()
+            faceIDLock = false
+            store.cipher = try? keys.makeNewDataKey()
         }
         keychain.delete()
         hasClaudeKey = false
