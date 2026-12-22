@@ -1,0 +1,80 @@
+---
+title: "Encrypt the app's saved data on the device"
+type: feature
+ticket: '2'
+created: '2026-12-22'
+status: in-progress
+baseline_revision: 'd1efe9c13af2b65bcd5cda8486866f1e3734cac7'
+route: full
+route_source: pinned
+risk: high
+review: ''
+review_source: ''
+lenses_ran: []
+review_loop_iteration: 0
+context: ['.specify/memory/constitution.md', 'openspec/changes/encrypt-saved-data/design.md', '_bmad-output/backlog/story-encrypt-saved-data.md']
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Traces:** REQ-01 … REQ-13 (story-encrypt-saved-data.md)
+
+**Problem:** The saved data file (mood history, journal, imported Daylio data) is plain JSON on disk.
+
+**Approach:** Seal it the same way as Basic Bodice's native app — random master key, AES-256-GCM, key wrapped by a Secure Enclave P-256 key agreement + HKDF-SHA256 — with an optional "Lock with Face ID" switch.
+
+## Boundaries & Constraints
+
+**Always:** Constitution III. A cancelled or failed Face ID never moves, deletes, or rewrites the saved file. Keys never leave the device (Keychain ThisDeviceOnly). The export stays plain JSON.
+
+**Never:** No third-party packages. No passphrase way in (Bodice native has none). No iCloud sync of keys.
+
+## I/O & Edge-Case Matrix
+
+| ID | Scenario | Input / State | Expected Output / Behavior | Error Handling |
+|----|----------|--------------|---------------------------|----------------|
+| REQ-01 | save | AppData with journal text | file is a v1 record; text absent | — |
+| REQ-03 | wrong device | wrap opened with another device key | fails | damaged |
+| REQ-06/09 | rewrap | K rewrapped to key B | opens with B, not A | — |
+| REQ-08 | cancelled unlock | device key throws | stays locked | file untouched |
+| REQ-10 | legacy | plain AppData JSON | loads; next save sealed | — |
+| REQ-11 | tamper | one byte flipped in data | moved aside, fresh | recovery |
+
+</frozen-after-approval>
+
+## Code Map
+
+- `Packages/RenewedMindKit/Sources/RenewedMindKit/Store/DataStore.swift` -- add optional `cipher: DataCipher?` (`seal(Data) throws -> Data`, `open(Data) throws -> Data`); load: if file is a v1 record → open, else decode legacy AppData; save seals when a cipher is set. Keep `LoadOutcome` and the move-aside path for damage. Add a distinct thrown/returned outcome for "key unavailable" (cancelled Face ID) that does NOT move the file: e.g. `DataCipherError.unavailable` → `LoadOutcome.locked`.
+- New `.../Store/DataVault.swift` (`#if canImport(CryptoKit)`): record format and HKDF info strings from the design; `protocol DeviceKeyAgreement { var publicKey: P256.KeyAgreement.PublicKey { get }; func sharedSecret(with: P256.KeyAgreement.PublicKey) throws -> SharedSecret }`; `WrappedKey` Codable `{v, epk, iv, wrapped, lock}`; `wrap(K, for:)`, `unwrap(_:with:)`, `VaultCipher: DataCipher` holding K. Mirror basic_bodice `ios/BodiceKit/Sources/NotesKit/Vault.swift` `open` (WebCrypto ciphertext||tag) and HKDF salt of 32 zero bytes.
+- Tests: Linux store tests with a fake cipher; `DataVaultTests` `#if canImport(CryptoKit)` with software `P256.KeyAgreement.PrivateKey` (run on macOS CI `swift test`).
+- `RenewedMind/Services/KeychainStore.swift` -- pattern for Keychain items.
+- New `RenewedMind/Services/DataKeyStore.swift` -- enclave keys (`SecureEnclave.isAvailable` else software, as basic_bodice `ios/BodiceBlock/DeviceKey.swift`), `.privateKeyUsage` and `.privateKeyUsage + .biometryCurrentSet`; Keychain service `com.renewedmind.app.datakey`, accessible AfterFirstUnlockThisDeviceOnly; LAContext reason for Face ID; enable/disable lock = rewrap.
+- `RenewedMind/App/RenewedMindApp.swift` -- store set-up lines 11–32; add lock gate (lock screen view until unlocked, then load). UI-test flags `-resetData` must also reset keys.
+- `RenewedMind/Views/Settings/SettingsView.swift` -- "Lock with Face ID" toggle (`settings.faceIDLock`) with REQ-13 warning; privacy text mentions encryption.
+- `RenewedMindUITests/RenewedMindUITests.swift` -- assert the toggle exists; existing tests still pass (they relaunch with saved data).
+- Do not change: AppData fields, export, delete-all semantics (delete-all also deletes the data key wrap).
+
+## Tasks & Acceptance
+
+**Execution:**
+- [ ] Kit: DataCipher + DataStore changes + DataVault + tests.
+- [ ] App: DataKeyStore, launch gate + lock screen, Settings toggle, privacy text.
+- [ ] UI test, README, CHANGELOG.
+
+**Acceptance Criteria:** story REQ-01..13.
+
+## Implementation Notes
+
+## Plan Change Log
+
+## Review Triage Log
+
+## Verification
+
+**Commands:**
+- `swift test` in `Packages/RenewedMindKit` -- all pass (CryptoKit tests compile out on Linux; run in macOS CI)
+- `npx -y @fission-ai/openspec@2.4.1 validate --all --strict`
+
+**Environment:** Swift on Linux: `export PATH=/opt/swift-dl/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin:$PATH`. No Xcode here: CryptoKit, Secure Enclave and app code compile only in CI; write them carefully. Reference scheme (read-only clone): `/home/user/rvmendillo/basic_bodice/ios/BodiceBlock/DeviceKey.swift`, `/home/user/rvmendillo/basic_bodice/ios/BodiceKit/Sources/NotesKit/Vault.swift`. Daylio import work is already committed; do not undo it.
