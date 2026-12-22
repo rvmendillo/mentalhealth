@@ -77,9 +77,14 @@ public struct CheckIn: Codable, Hashable, Sendable, Identifiable {
     public var sleepHours: Double?
     /// Self-rated stress, 1 (calm) … 5 (very stressed). Optional.
     public var stress: Int?
+    /// Free-form activity names, such as those imported from Daylio. Optional so older files still decode.
+    public var tags: [String]?
+    /// Stable id from an outside source (for example "daylio-<ms>-<mood id>"), used to skip duplicates on re-import.
+    public var externalID: String?
 
     public init(id: UUID = UUID(), date: Date = Date(), mood: Int, factors: [CheckInFactor] = [], note: String = "",
-                energy: Int? = nil, sleepHours: Double? = nil, stress: Int? = nil) {
+                energy: Int? = nil, sleepHours: Double? = nil, stress: Int? = nil,
+                tags: [String]? = nil, externalID: String? = nil) {
         self.id = id
         self.date = date
         self.mood = min(max(mood, 1), 5)
@@ -88,7 +93,12 @@ public struct CheckIn: Codable, Hashable, Sendable, Identifiable {
         self.energy = energy.map { min(max($0, 1), 5) }
         self.sleepHours = sleepHours.map { min(max($0, 0), 16) }
         self.stress = stress.map { min(max($0, 1), 5) }
+        self.tags = tags
+        self.externalID = externalID
     }
+
+    /// True when this check-in came from a Daylio backup.
+    public var isFromDaylio: Bool { externalID?.hasPrefix("daylio-") ?? false }
 
     public static let moodLabels = ["Very low", "Low", "Okay", "Good", "Very good"]
     public static let moodEmoji = ["😞", "🙁", "😐", "🙂", "😊"]
@@ -301,11 +311,14 @@ public struct AppData: Codable, Equatable, Sendable {
     public var chat: [ChatMessage]
     /// Ids of readings the person has marked complete.
     public var completedReadings: [String]
+    /// Summary of an imported Daylio backup (goals, achievements, Daylio's own longest chain), if any.
+    public var daylio: DaylioSummary?
 
     public init(schemaVersion: Int = AppData.currentSchemaVersion, profile: Profile = Profile(),
                 settings: UserSettings = UserSettings(), checkIns: [CheckIn] = [], reframes: [ReframeEntry] = [],
                 journal: [JournalEntry] = [], sessions: [PracticeSession] = [], wellbeing: [WHO5Result] = [],
-                favorites: [String] = [], practiceStats: [String: PracticeStats] = [:], chat: [ChatMessage] = [], completedReadings: [String] = []) {
+                favorites: [String] = [], practiceStats: [String: PracticeStats] = [:], chat: [ChatMessage] = [], completedReadings: [String] = [],
+                daylio: DaylioSummary? = nil) {
         self.schemaVersion = schemaVersion
         self.profile = profile
         self.settings = settings
@@ -318,11 +331,12 @@ public struct AppData: Codable, Equatable, Sendable {
         self.practiceStats = practiceStats
         self.chat = chat
         self.completedReadings = completedReadings
+        self.daylio = daylio
     }
 
     private enum CodingKeys: String, CodingKey {
         case schemaVersion, profile, settings, checkIns, reframes, journal, sessions, wellbeing, favorites, practiceStats
-        case chat, completedReadings
+        case chat, completedReadings, daylio
     }
 
     /// Tolerant decoding: missing keys fall back to defaults so older files keep working.
@@ -340,6 +354,7 @@ public struct AppData: Codable, Equatable, Sendable {
         self.practiceStats = try c.decodeIfPresent([String: PracticeStats].self, forKey: .practiceStats) ?? [:]
         self.chat = try c.decodeIfPresent([ChatMessage].self, forKey: .chat) ?? []
         self.completedReadings = try c.decodeIfPresent([String].self, forKey: .completedReadings) ?? []
+        self.daylio = try? c.decodeIfPresent(DaylioSummary.self, forKey: .daylio)
     }
 
     // MARK: Mutations used by the app

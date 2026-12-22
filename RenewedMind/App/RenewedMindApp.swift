@@ -29,6 +29,7 @@ struct RenewedMindApp: App {
                 model.completeOnboarding(name: "Grace")
             }
             if arguments.contains("-seedHistory") { model.seedSampleHistory() }
+            if arguments.contains("-importSampleDaylio") { model.importSampleDaylio() }
             model.setAIMode(arguments.contains("-onDeviceAI") ? .onDevice : .offline)
         }
         _model = StateObject(wrappedValue: model)

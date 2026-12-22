@@ -505,4 +505,35 @@ final class RenewedMindUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["The science"].waitForExistence(timeout: 10))
         snap("21-Science")
     }
+
+    func testDaylioImportShowsReport() {
+        launch(extraArguments: ["-importSampleDaylio"])
+        let result = anyElement(containing: "Imported 60 entries from Daylio")
+        XCTAssertTrue(result.waitForExistence(timeout: 10), "Import result is shown")
+        snap("40-Daylio-Imported")
+        app.alerts.buttons["OK"].firstMatch.tap()
+
+        let settings = element("today.settings")
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        settings.tap()
+        let importButton = element("settings.importDaylio")
+        reveal(importButton)
+        snap("41-Settings-Import-Daylio")
+        app.buttons["settings.done"].firstMatch.tap()
+
+        tapTab("Insights")
+        XCTAssertTrue(element("insights.stabilityScore").waitForExistence(timeout: 10), "Imported entries feed stability")
+        let link = element("insights.daylioReport")
+        XCTAssertTrue(link.waitForExistence(timeout: 10))
+        link.tap()
+        XCTAssertTrue(app.navigationBars["Daylio report"].waitForExistence(timeout: 10))
+        XCTAssertTrue(anyElement(containing: "60").waitForExistence(timeout: 5))
+        snap("42-Daylio-Report-Overview")
+        for id in ["daylio.monthlyChart", "daylio.pixels", "daylio.stabilityScore", "daylio.stabilityNote",
+                   "daylio.weekdays", "daylio.activities", "daylio.goals"] {
+            reveal(element(id))
+        }
+        XCTAssertTrue(anyElement(containing: "not public").exists, "States that Daylio's formula is not public")
+        snap("43-Daylio-Report-Details")
+    }
 }

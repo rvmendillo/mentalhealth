@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import RenewedMindKit
 
 struct SettingsView: View {
@@ -10,6 +11,7 @@ struct SettingsView: View {
     @State private var apiKey = ""
     @State private var confirmingDelete = false
     @State private var exportURL: URL?
+    @State private var importingDaylio = false
 
     var body: some View {
         NavigationStack {
@@ -58,6 +60,19 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Button {
+                        importingDaylio = true
+                    } label: {
+                        Label("Import from Daylio", systemImage: "square.and.arrow.down")
+                    }
+                    .accessibilityIdentifier("settings.importDaylio")
+                } header: {
+                    Text("Import")
+                } footer: {
+                    Text("Bring in your mood history from a Daylio backup (.daylio). The file is read on this device only and never uploaded. Importing the same backup again adds nothing twice.")
+                }
+
+                Section {
                     if let exportURL {
                         ShareLink(item: exportURL) {
                             Label("Share my data (JSON)", systemImage: "square.and.arrow.up")
@@ -97,6 +112,12 @@ struct SettingsView: View {
                         dismiss()
                     }
                     .accessibilityIdentifier("settings.done")
+                }
+            }
+            .fileImporter(isPresented: $importingDaylio, allowedContentTypes: [.data]) { result in
+                switch result {
+                case .success(let url): model.importDaylio(from: url)
+                case .failure(let error): model.alertMessage = "Couldn't open the file: \(error.localizedDescription)"
                 }
             }
             .onAppear(perform: load)

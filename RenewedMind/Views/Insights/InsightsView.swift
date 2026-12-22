@@ -10,6 +10,7 @@ struct InsightsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    if model.hasDaylioEntries { daylioCard }
                     moodCard
                     stabilityCard
                     energyCard
@@ -26,6 +27,21 @@ struct InsightsView: View {
             .sheet(isPresented: $showingWHO5) {
                 WHO5View().environmentObject(model)
             }
+        }
+    }
+
+    private var daylioCard: some View {
+        Card {
+            SectionLabel(title: "Daylio history", systemImage: "calendar.badge.clock")
+            Text("See your imported Daylio entries analyzed: mood by month, Year in Pixels, stability, and activities.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            NavigationLink {
+                DaylioReportView()
+            } label: {
+                Label("Daylio report", systemImage: "chevron.right")
+            }
+            .accessibilityIdentifier("insights.daylioReport")
         }
     }
 

@@ -330,6 +330,48 @@ final class AppModel: ObservableObject {
 
     func setRegionOverride(_ code: String?) { update { $0.settings.regionOverride = code } }
 
+    // MARK: Daylio import
+
+    /// Imports a Daylio backup the person picked. Read on the device only; nothing is sent anywhere.
+    func importDaylio(from url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        do {
+            let file = try Data(contentsOf: url)
+            importDaylio(file)
+        } catch {
+            alertMessage = "Couldn't open the file: \(error.localizedDescription)"
+        }
+    }
+
+    func importDaylio(_ file: Data) {
+        var copy = data
+        do {
+            let result = try copy.importDaylio(file)
+            update { $0 = copy }
+            alertMessage = Self.importMessage(result)
+        } catch {
+            alertMessage = (error as? LocalizedError)?.errorDescription ?? "This file couldn't be imported."
+        }
+    }
+
+    static func importMessage(_ result: DaylioImportResult) -> String {
+        var parts = ["Imported \(result.added) \(result.added == 1 ? "entry" : "entries") from Daylio."]
+        if result.alreadyImported > 0 { parts.append("\(result.alreadyImported) were already here.") }
+        if result.skipped > 0 { parts.append("\(result.skipped) with an unknown mood were skipped.") }
+        return parts.joined(separator: " ")
+    }
+
+    /// UI-testing only: imports the synthetic sample backup.
+    func importSampleDaylio() {
+        guard isUITesting else { return }
+        importDaylio(DaylioSample.standard())
+    }
+
+    var hasDaylioEntries: Bool { data.hasDaylioEntries }
+
+    var daylioReport: DaylioReport? { DaylioReport.make(checkIns: data.checkIns, summary: data.daylio) }
+
     // MARK: Data
 
     func exportFileURL() -> URL? {
