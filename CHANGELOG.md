@@ -1,5 +1,10 @@
 # Changelog
 
+
+## Unreleased
+
+- Your own Daylio backup ships inside the app, sealed with a passphrase (AES-256-GCM, PBKDF2-SHA256 600,000 iterations), the way Basic Bodice seals its class notes. Insights › "Load my Daylio history" opens it once with the passphrase.
+- Fixed: Settings › Import from Daylio now shows its result (it was hidden behind the Settings sheet).
 ## Unreleased
 
 ### Added

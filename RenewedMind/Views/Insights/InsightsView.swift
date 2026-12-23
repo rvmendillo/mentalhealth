@@ -5,12 +5,13 @@ import RenewedMindKit
 struct InsightsView: View {
     @EnvironmentObject private var model: AppModel
     @State private var showingWHO5 = false
+    @State private var showingVault = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    if model.hasDaylioEntries { daylioCard }
+                    if model.hasDaylioEntries { daylioCard } else if model.hasBundledDaylio { bundledDaylioCard }
                     moodCard
                     stabilityCard
                     energyCard
@@ -27,6 +28,24 @@ struct InsightsView: View {
             .sheet(isPresented: $showingWHO5) {
                 WHO5View().environmentObject(model)
             }
+        }
+    }
+
+    private var bundledDaylioCard: some View {
+        Card {
+            SectionLabel(title: "Your Daylio history", systemImage: "lock.shield")
+            Text("Your Daylio backup came with this app, encrypted. Enter its passphrase once to load it.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Button {
+                showingVault = true
+            } label: {
+                Label("Load my Daylio history", systemImage: "lock.open")
+            }
+            .accessibilityIdentifier("insights.loadBundledDaylio")
+        }
+        .sheet(isPresented: $showingVault) {
+            DaylioVaultSheet().environmentObject(model)
         }
     }
 

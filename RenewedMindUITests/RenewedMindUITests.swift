@@ -599,4 +599,22 @@ final class RenewedMindUITests: XCTestCase {
         tapTab("Insights")
         XCTAssertTrue(element("insights.daylioReport").waitForExistence(timeout: 10))
     }
+
+    /// The bundled, passphrase-sealed Daylio backup: a wrong passphrase is refused and nothing is imported.
+    func testBundledDaylioRefusesWrongPassphrase() {
+        launch()
+        tapTab("Insights")
+        let load = element("insights.loadBundledDaylio")
+        XCTAssertTrue(load.waitForExistence(timeout: 10), "Offers to load the bundled backup")
+        load.tap()
+        let field = app.secureTextFields["vault.passphrase"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        type("WRONG-PASS", into: field)
+        app.buttons["vault.open"].firstMatch.tap()
+        XCTAssertTrue(anyElement(containing: "Wrong passphrase").waitForExistence(timeout: 30))
+        snap("45-Daylio-Vault-Wrong-Passphrase")
+        app.buttons["Cancel"].firstMatch.tap()
+        XCTAssertFalse(element("insights.daylioReport").exists, "Nothing imported")
+    }
 }
+

@@ -12,6 +12,7 @@ struct SettingsView: View {
     @State private var confirmingDelete = false
     @State private var exportURL: URL?
     @State private var importingDaylio = false
+    @State private var showingVault = false
     @State private var confirmingLock = false
 
     var body: some View {
@@ -71,6 +72,14 @@ struct SettingsView: View {
                         Label("Import from Daylio", systemImage: "square.and.arrow.down")
                     }
                     .accessibilityIdentifier("settings.importDaylio")
+                    if model.hasBundledDaylio {
+                        Button {
+                            showingVault = true
+                        } label: {
+                            Label("Load my Daylio history", systemImage: "lock.open")
+                        }
+                        .accessibilityIdentifier("settings.loadBundledDaylio")
+                    }
                 } header: {
                     Text("Import")
                 } footer: {
@@ -141,6 +150,9 @@ struct SettingsView: View {
                 Button("OK", role: .cancel) { model.alertMessage = nil }
             } message: {
                 Text(model.alertMessage ?? "")
+            }
+            .sheet(isPresented: $showingVault) {
+                DaylioVaultSheet().environmentObject(model)
             }
             .onAppear(perform: load)
             .onChange(of: reminderOn) { _, _ in applyReminder() }

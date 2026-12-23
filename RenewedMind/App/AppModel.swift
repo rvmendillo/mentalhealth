@@ -411,6 +411,23 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// The person's own Daylio backup, sealed with their passphrase and bundled with the app (Tools/seal_daylio.py).
+    var hasBundledDaylio: Bool { SealedDaylioBackup.bundled() != nil }
+
+    /// Opens the bundled backup with the passphrase and imports it. Returns an error message, or nil on success.
+    func loadBundledDaylio(passphrase: String) async -> String? {
+        guard let file = SealedDaylioBackup.bundled() else { return "No backup is bundled with this app." }
+        do {
+            let backup = try await Task.detached(priority: .userInitiated) {
+                try SealedDaylioBackup.open(file, passphrase: passphrase)
+            }.value
+            importDaylio(backup)
+            return nil
+        } catch {
+            return (error as? LocalizedError)?.errorDescription ?? "The backup couldn't be opened."
+        }
+    }
+
     var hasDaylioEntries: Bool { data.hasDaylioEntries }
 
     var daylioReport: DaylioReport? { DaylioReport.make(checkIns: data.checkIns, summary: data.daylio) }
