@@ -13,6 +13,8 @@ struct SettingsView: View {
     @State private var exportURL: URL?
     @State private var importingDaylio = false
     @State private var showingVault = false
+    /// Messages shown here: the root alert cannot appear over this sheet.
+    @State private var notice: String?
     @State private var confirmingLock = false
 
     var body: some View {
@@ -64,7 +66,7 @@ struct SettingsView: View {
                 Section {
                     Button {
                         if model.isUITesting && ProcessInfo.processInfo.arguments.contains("-pickSampleDaylio") {
-                            model.importSampleDaylioFromFile()
+                            notice = model.importSampleDaylioFromFile().message
                         } else {
                             importingDaylio = true
                         }
@@ -72,6 +74,12 @@ struct SettingsView: View {
                         Label("Import from Daylio", systemImage: "square.and.arrow.down")
                     }
                     .accessibilityIdentifier("settings.importDaylio")
+                    .fileImporter(isPresented: $importingDaylio, allowedContentTypes: [.data]) { result in
+                        switch result {
+                        case .success(let url): notice = model.importDaylio(from: url, announce: false).message
+                        case .failure(let error): notice = "Couldn't open the file: \(error.localizedDescription)"
+                        }
+                    }
                     if model.hasBundledDaylio {
                         Button {
                             showingVault = true
@@ -79,6 +87,9 @@ struct SettingsView: View {
                             Label("Load my Daylio history", systemImage: "lock.open")
                         }
                         .accessibilityIdentifier("settings.loadBundledDaylio")
+                        .sheet(isPresented: $showingVault) {
+                            DaylioVaultSheet().environmentObject(model)
+                        }
                     }
                 } header: {
                     Text("Import")
@@ -136,23 +147,15 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settings.done")
                 }
             }
-            .fileImporter(isPresented: $importingDaylio, allowedContentTypes: [.data]) { result in
-                switch result {
-                case .success(let url): model.importDaylio(from: url)
-                case .failure(let error): model.alertMessage = "Couldn't open the file: \(error.localizedDescription)"
-                }
             }
             // Settings is a sheet: the app's root alert cannot show over it, so the import result is shown here.
             .alert("Renewed Mind", isPresented: Binding(
-                get: { model.alertMessage != nil },
-                set: { if !$0 { model.alertMessage = nil } }
+                get: { notice != nil },
+                set: { if !$0 { notice = nil } }
             )) {
-                Button("OK", role: .cancel) { model.alertMessage = nil }
+                Button("OK", role: .cancel) { notice = nil }
             } message: {
-                Text(model.alertMessage ?? "")
-            }
-            .sheet(isPresented: $showingVault) {
-                DaylioVaultSheet().environmentObject(model)
+                Text(notice ?? "")
             }
             .onAppear(perform: load)
             .onChange(of: reminderOn) { _, _ in applyReminder() }

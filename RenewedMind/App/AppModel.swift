@@ -364,26 +364,35 @@ final class AppModel: ObservableObject {
     // MARK: Daylio import
 
     /// Imports a Daylio backup the person picked. Read on the device only; nothing is sent anywhere.
-    func importDaylio(from url: URL) {
+    /// Imports a picked file. With `announce`, the result shows in the app's root alert; screens presented over the
+    /// root (Settings is a sheet) pass `false` and show the returned message themselves.
+    @discardableResult
+    func importDaylio(from url: URL, announce: Bool = true) -> (ok: Bool, message: String) {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         do {
             let file = try Data(contentsOf: url)
-            importDaylio(file)
+            return importDaylio(file, announce: announce)
         } catch {
-            alertMessage = "Couldn't open the file: \(error.localizedDescription)"
+            return finish((false, "Couldn't open the file: \(error.localizedDescription)"), announce: announce)
         }
     }
 
-    func importDaylio(_ file: Data) {
+    @discardableResult
+    func importDaylio(_ file: Data, announce: Bool = true) -> (ok: Bool, message: String) {
         var copy = data
         do {
             let result = try copy.importDaylio(file)
             update { $0 = copy }
-            alertMessage = Self.importMessage(result)
+            return finish((true, Self.importMessage(result)), announce: announce)
         } catch {
-            alertMessage = (error as? LocalizedError)?.errorDescription ?? "This file couldn't be imported."
+            return finish((false, (error as? LocalizedError)?.errorDescription ?? "This file couldn't be imported."), announce: announce)
         }
+    }
+
+    private func finish(_ outcome: (ok: Bool, message: String), announce: Bool) -> (ok: Bool, message: String) {
+        if announce { alertMessage = outcome.message }
+        return outcome
     }
 
     static func importMessage(_ result: DaylioImportResult) -> String {
@@ -400,31 +409,31 @@ final class AppModel: ObservableObject {
     }
 
     /// UI-testing only: writes the sample backup to a file and imports it through the same path as the file picker.
-    func importSampleDaylioFromFile() {
-        guard isUITesting else { return }
+    func importSampleDaylioFromFile() -> (ok: Bool, message: String) {
+        guard isUITesting else { return (false, "") }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("sample.daylio")
         do {
             try DaylioSample.standard().write(to: url, options: .atomic)
-            importDaylio(from: url)
+            return importDaylio(from: url, announce: false)
         } catch {
-            alertMessage = "Couldn't open the file: \(error.localizedDescription)"
+            return (false, "Couldn't open the file: \(error.localizedDescription)")
         }
     }
 
     /// The person's own Daylio backup, sealed with their passphrase and bundled with the app (Tools/seal_daylio.py).
     var hasBundledDaylio: Bool { SealedDaylioBackup.bundled() != nil }
 
-    /// Opens the bundled backup with the passphrase and imports it. Returns an error message, or nil on success.
-    func loadBundledDaylio(passphrase: String) async -> String? {
-        guard let file = SealedDaylioBackup.bundled() else { return "No backup is bundled with this app." }
+    /// Opens the bundled backup with the passphrase and imports it. The caller shows the message (it is presented
+    /// over the root, where the root alert cannot appear).
+    func loadBundledDaylio(passphrase: String) async -> (ok: Bool, message: String) {
+        guard let file = SealedDaylioBackup.bundled() else { return (false, "No backup is bundled with this app.") }
         do {
             let backup = try await Task.detached(priority: .userInitiated) {
                 try SealedDaylioBackup.open(file, passphrase: passphrase)
             }.value
-            importDaylio(backup)
-            return nil
+            return importDaylio(backup, announce: false)
         } catch {
-            return (error as? LocalizedError)?.errorDescription ?? "The backup couldn't be opened."
+            return (false, (error as? LocalizedError)?.errorDescription ?? "The backup couldn't be opened.")
         }
     }
 

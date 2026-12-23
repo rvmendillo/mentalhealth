@@ -8,6 +8,7 @@ struct DaylioVaultSheet: View {
     @State private var passphrase = ""
     @State private var error: String?
     @State private var working = false
+    @State private var imported: String?
 
     var body: some View {
         NavigationStack {
@@ -38,6 +39,14 @@ struct DaylioVaultSheet: View {
                     .accessibilityIdentifier("vault.open")
                 }
             }
+            .alert("Daylio history", isPresented: Binding(
+                get: { imported != nil },
+                set: { if !$0 { imported = nil; dismiss() } }
+            )) {
+                Button("OK", role: .cancel) { imported = nil; dismiss() }
+            } message: {
+                Text(imported ?? "")
+            }
             .navigationTitle("Daylio history")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -53,13 +62,13 @@ struct DaylioVaultSheet: View {
         working = true
         error = nil
         Task {
-            let message = await model.loadBundledDaylio(passphrase: passphrase)
+            let outcome = await model.loadBundledDaylio(passphrase: passphrase)
             working = false
-            if let message {
-                error = message
-            } else {
+            if outcome.ok {
                 passphrase = ""
-                dismiss()
+                imported = outcome.message
+            } else {
+                error = outcome.message
             }
         }
     }

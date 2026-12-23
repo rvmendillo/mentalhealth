@@ -126,3 +126,4 @@ Verdicts: high 1, medium 5, low 6, false 2, deferred 6.
 - Reported: picking a backup in Settings › Import from Daylio, "nothing happens".
 - Cause: the result alert lives on the root view; Settings is a sheet, so SwiftUI cannot show it (REQ-09 not met on the real path; the UI test used a launch argument and missed it).
 - Fix: Settings shows the alert itself. New UI test `testDaylioImportFromSettingsShowsResult` imports through the file-URL path from inside Settings.
+- Second cause (found by the new UI test in CI): the root alert, failing to present over the sheet, resets its binding and clears `alertMessage`, so a second alert bound to the same value never shows. Settings and the vault sheet now keep their own message state. The vault `.sheet` sat on the same view as `.fileImporter` and stopped the picker; each now sits on its own button.
