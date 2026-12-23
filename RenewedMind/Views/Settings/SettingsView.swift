@@ -147,7 +147,6 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settings.done")
                 }
             }
-            }
             // Settings is a sheet: the app's root alert cannot show over it, so the import result is shown here.
             .alert("Renewed Mind", isPresented: Binding(
                 get: { notice != nil },
