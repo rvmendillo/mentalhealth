@@ -578,4 +578,25 @@ final class RenewedMindUITests: XCTestCase {
         XCTAssertTrue(anyElement(containing: "not public").exists, "States that Daylio's formula is not public")
         snap("43-Daylio-Report-Details")
     }
+
+    /// Regression: importing from Settings (a sheet) must show its result there, not behind the sheet.
+    func testDaylioImportFromSettingsShowsResult() {
+        launch(extraArguments: ["-pickSampleDaylio"])
+        let settings = element("today.settings")
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        settings.tap()
+        let importButton = element("settings.importDaylio")
+        reveal(importButton)
+        importButton.tap()
+        let result = anyElement(containing: "Imported 60 entries from Daylio")
+        XCTAssertTrue(result.waitForExistence(timeout: 10), "Import result shows over Settings")
+        snap("44-Settings-Import-Result")
+        app.alerts.buttons["OK"].firstMatch.tap()
+        importButton.tap()
+        XCTAssertTrue(anyElement(containing: "60 were already here").waitForExistence(timeout: 10), "Re-import adds nothing")
+        app.alerts.buttons["OK"].firstMatch.tap()
+        app.buttons["settings.done"].firstMatch.tap()
+        tapTab("Insights")
+        XCTAssertTrue(element("insights.daylioReport").waitForExistence(timeout: 10))
+    }
 }

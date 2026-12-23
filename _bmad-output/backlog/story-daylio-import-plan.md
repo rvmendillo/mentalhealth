@@ -120,3 +120,9 @@ Verdicts: high 1, medium 5, low 6, false 2, deferred 6.
 | false | No story/OpenSpec/constitution check | they exist in earlier commits outside the diff filter |
 | false | schemaVersion not bumped | new fields are optional and decoded leniently; old versions ignore unknown keys |
 | defer | Main thread import, un-import, edited entries, UTType, report caching/accessibility, real Android file | deferred-work.md |
+
+### Bug after release (2026-12-23)
+
+- Reported: picking a backup in Settings › Import from Daylio, "nothing happens".
+- Cause: the result alert lives on the root view; Settings is a sheet, so SwiftUI cannot show it (REQ-09 not met on the real path; the UI test used a launch argument and missed it).
+- Fix: Settings shows the alert itself. New UI test `testDaylioImportFromSettingsShowsResult` imports through the file-URL path from inside Settings.

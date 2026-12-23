@@ -62,7 +62,11 @@ struct SettingsView: View {
 
                 Section {
                     Button {
-                        importingDaylio = true
+                        if model.isUITesting && ProcessInfo.processInfo.arguments.contains("-pickSampleDaylio") {
+                            model.importSampleDaylioFromFile()
+                        } else {
+                            importingDaylio = true
+                        }
                     } label: {
                         Label("Import from Daylio", systemImage: "square.and.arrow.down")
                     }
@@ -128,6 +132,15 @@ struct SettingsView: View {
                 case .success(let url): model.importDaylio(from: url)
                 case .failure(let error): model.alertMessage = "Couldn't open the file: \(error.localizedDescription)"
                 }
+            }
+            // Settings is a sheet: the app's root alert cannot show over it, so the import result is shown here.
+            .alert("Renewed Mind", isPresented: Binding(
+                get: { model.alertMessage != nil },
+                set: { if !$0 { model.alertMessage = nil } }
+            )) {
+                Button("OK", role: .cancel) { model.alertMessage = nil }
+            } message: {
+                Text(model.alertMessage ?? "")
             }
             .onAppear(perform: load)
             .onChange(of: reminderOn) { _, _ in applyReminder() }

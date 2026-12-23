@@ -399,6 +399,18 @@ final class AppModel: ObservableObject {
         importDaylio(DaylioSample.standard())
     }
 
+    /// UI-testing only: writes the sample backup to a file and imports it through the same path as the file picker.
+    func importSampleDaylioFromFile() {
+        guard isUITesting else { return }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("sample.daylio")
+        do {
+            try DaylioSample.standard().write(to: url, options: .atomic)
+            importDaylio(from: url)
+        } catch {
+            alertMessage = "Couldn't open the file: \(error.localizedDescription)"
+        }
+    }
+
     var hasDaylioEntries: Bool { data.hasDaylioEntries }
 
     var daylioReport: DaylioReport? { DaylioReport.make(checkIns: data.checkIns, summary: data.daylio) }
